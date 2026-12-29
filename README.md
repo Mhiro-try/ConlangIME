@@ -592,7 +592,7 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 ### 深色模式（2.8.1 新增，2.9 完善）
 
 - 设置页右上角有一个**圆形切换按钮**：强调色圆底，亮色模式下显示 ☀️，深色模式下显示 🌕，点一下立即切换（过渡为圆形扩散：旧界面快照从按钮圆心向外被圆形擦除，露出新主题界面；3.9.3 起切换在同一窗口内完成，滚动位置保持不变）；
-- 4.1.3 起该切换按钮左边固定新增一个同款圆形「文/A」按钮（「文」缩小放左上、「A」缩小放右上，比例参考 Google 翻译图标）：设置页各屏、首次启动的模板选择页与「添加语言」页都会随深浅色切换按钮一起出现；点击弹出六种界面语言（简体字–中国大陆、正體字–中國台灣、English–US、日本語–日本、한국어–대한민국、廣東話 (Cantonese)–香港），选定后界面文字立即切换为对应语言，翻译用内置离线词典完成，不联网；选中的语言保存在 `conlang_ime_prefs` 的 `ui_lang`，默认简体中文；
+- 4.1.3 起该切换按钮左边固定新增一个同款圆形「文/A」按钮（仿 Google 翻译图标：「文」缩小放左上、「A」缩小放右下，斜对角排布）：设置页各屏、首次启动的模板选择页与「添加语言」页都会随深浅色切换按钮一起出现；点击弹出六种界面语言（简体字–中国大陆、正體字–中國台灣、English–US、日本語–日本、한국어–대한민국、廣東話 (Cantonese)–香港），选定后界面文字立即切换为对应语言，翻译用内置离线词典完成，不联网；选中的语言保存在 `conlang_ime_prefs` 的 `ui_lang`，默认简体中文；
 - 4.1.3 修复浅色模式下**符号大全**面板发灰偏暗的问题：面板底色、分类栏、符号键、分隔线与按下态改为跟随当前强调色从键盘配色派生（与亮色键盘的浅强调色底一致），不再是写死的灰色；深色模式配色不变；
 - 深色模式是**全局**的：造语 / 中文 / 英文三套键盘、候选栏、Shift 预览、变体面板、数字与符号页、符号大全面板、设置页、编辑对话框与实时预览全部同步换色；
 - 深色模式的强调色为**深绿 `#1B5E20`**（Shift 激活键、候选药丸、符号面板强调、下拉与控件高亮一致）；设置页按钮为深绿底 + 浅绿描边与浅字；
@@ -1224,7 +1224,7 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 
 - **符号大全亮色配色**：`ThemeTint.apply(boolean)` 的浅色分支里，`symbolBg / symbolBar / symbolPressed / symbolShadow / symbolDim / symbolSep / symbolKey / symbolAccent / symbolAccentPressed / symbolBtnText / symbolTabActive` 原先写死了一组灰值（如 `symbolBg = #D1D5DB`），与随强调色派生的亮色键盘配色不一致，所以深色正常、浅色发灰。现改为与键盘同一套派生值：`symbolBg = kbBg`（强调色混白 0.91）、`symbolBar = keyFunc`、`symbolKey` 为白、`symbolPressed = keyPressed`、`symbolShadow = keyShadow`、`symbolAccent / symbolAccentPressed` 取强调色及其按下态、`symbolSep = candSep`、`symbolDim` 保留深灰、`symbolTabActive` 用白色；`Theme.symbolBg` 等静态字段运行时由 `ThemeTint.apply` 覆盖，`SymbolPanelView / SymbolEditorView / 键盘根背景` 无需改动即同步换色；深色分支未动。
 - **挂钩方式（无源码，apktool + 新增类）**：新增 `com.conlang.ime.Tr` 编成独立的 `classes6.dex` 放进 APK；原 smali 中 12 处 `Theme.sync` 调用改为 `Tr.sync`（内部先调 `Theme.sync` 再读 `ui_lang` 初始化词典），151 处 `setText(CharSequence)`、2 处 `setHint`、31 处 `Canvas.drawText(String,float,float,Paint)`、78 处 `Toast.makeText` 改为 `Tr.setText / setHint / drawText / toast` 静态转发，先查词典再交给原方法；`EditText` 的 `setText` 跳过（避免把用户输入或词条名翻译掉），查不到译文时原样返回中文。
-- **「文/A」按钮**：`Tr.button(Context)` 自绘 48 dp 圆形 `View`（`toggleBg` 底、`toggleStroke` 描边、`onAccent` 字色，与深浅色切换圆钮同款），`onDraw` 里用粗体在左上画 `W×0.30` 的「文」、右上画 `W×0.34` 的「A」，右边距 8 dp；插入点有两处：设置页四个屏的顶栏在 `SettingsPages.build` 里构建（`SettingsPages.darkToggle()` 之前插入）；首次启动模板选择页与添加语言页走 `SettingsActivity.wrapWithToggle`，同样在 `darkToggleButton()` 之前插入，所以这些页面都带上它。
+- **「文/A」按钮**：`Tr.button(Context)` 自绘 48 dp 圆形 `View`（`toggleBg` 底、`toggleStroke` 描边、`onAccent` 字色，与深浅色切换圆钮同款），`onDraw` 仿 Google 翻译图标做斜对角排布：粗体「文」字号 `W×0.30`、中心在 `(0.355W, 0.38H)`（左上），「A」字号 `W×0.38`、中心在 `(0.64W, 0.635H)`（右下），两字都按字形墨迹居中、留出圆形边距，右边距 8 dp；插入点有两处：设置页四个屏的顶栏在 `SettingsPages.build` 里构建（`SettingsPages.darkToggle()` 之前插入）；首次启动模板选择页与添加语言页走 `SettingsActivity.wrapWithToggle`，同样在 `darkToggleButton()` 之前插入，所以这些页面都带上它。
 - **语言弹窗**：点击按钮弹出圆角 `Dialog`（`dialogBg` 底、`dialogStroke` 描边、18 dp 圆角、宽 0.86 屏、标题「翻译语言」），六行选项为 `简体字–中国大陆 / 正體字–中國台灣 / English–US / 日本語–日本 / 한국어–대한민국 / 廣東話 (Cantonese)–香港`（粤语存在多种写法，按约定用半角括号补英文；韩文按韩国国立国语院惯例只在同音异义容易混淆时才加汉字，界面语言选项不加注）；韩国语选项保持「한국어–대한민국」，当前语言加粗、用强调色并带 ✓；选中后写入 `conlang_ime_prefs` 的 `ui_lang`（`zh-CN / zh-TW / en / ja / ko / yue`），清空词典缓存并 `Activity.recreate()` 让全部界面按新语言重建。
 - **离线词典**：`assets/i18n/{en,zh-TW,ja,ko,yue}.tsv`，每行 `中文<TAB>译文`，按枚举出的界面里全部中文可见文案（按钮、标题、开关、提示、Toast、键盘/候选栏绘制文字，378 条，另加标题键「翻译语言」）逐条人工编写，均为项目内自行翻译，没有调用任何在线翻译服务；`Tr` 首次用到时读入 `HashMap` 缓存，长篇说明与更新日志不入词典、保持中文原样。
 
