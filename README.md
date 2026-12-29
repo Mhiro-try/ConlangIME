@@ -2,7 +2,7 @@
 
 > Android 独立造语输入法 · 三套内置键盘 + 无限扩展语言 · 全本地词库 · 离线可用
 
-当前版本：**4.1（versionCode 43）**
+当前版本：**4.1.1（versionCode 44）**
 
 ## 目录
 
@@ -30,7 +30,7 @@
 
 ## 0. 快速开始（安装与启用）
 
-1. **安装**：下载发布包 `zaoyu-v4.1.tar.gz`，解压后安装 `造语输入法-4.1.apk`（需要 Android 7.0 及以上；首次安装要允许「安装未知来源应用」）。
+1. **安装**：下载发布包 `zaoyu-v4.1.1.tar.gz`，解压后安装 `造语输入法-4.1.1.apk`（需要 Android 7.0 及以上；首次安装要允许「安装未知来源应用」）。
 2. **启用**：系统设置 → 语言和输入法 → 造语输入法 → 打开「启用」。
 3. **设为默认**：系统设置 → 语言和输入法 → 默认键盘 → 选择「造语输入法」；也可以在任意输入框点键盘上的「语言」键，长按「语言」键则打开系统输入法选择器来切换。
 4. **打开设置页**：系统设置 → 语言和输入法 → 造语输入法 → 设置，或直接点桌面上的应用图标；4.0 起也可以在没有预输入时点候选栏最右侧的圆形设置键直接进入。设置页底部是悬浮导航岛，分「语言」「数字」「其他」「重置」四屏（见 5.4）。
@@ -60,10 +60,10 @@
 |---|---|
 | 应用名 | 造语输入法 |
 | 包名 | `com.conlang.ime` |
-| 版本 | 4.1（versionCode 43） |
+| 版本 | 4.1.1（versionCode 44） |
 | 系统要求 | Android 7.0+（minSdk 24，targetSdk 34） |
 | 架构 | 纯 Java，无 native 库，不区分 arm / x86 |
-| 安装包 | 约 5.05 MiB（5,293,455 字节），其中约 96% 是中文词库 |
+| 安装包 | 约 5.06 MiB（5,301,729 字节），其中约 96% 是中文词库 |
 | 内置词库 | `assets/dict.txt`，约 11 MiB（11,376,073 字节），525,103 行 |
 | 权限 | 读写外部存储、`MANAGE_EXTERNAL_STORAGE`（仅外部目录模式使用）、`INTERNET`（仅版本更新测速 / 下载）、`REQUEST_INSTALL_PACKAGES`（安装下载的更新包） |
 | 数据目录 | 应用私有目录，或外部 `ConlangKey` 目录 |
@@ -105,6 +105,7 @@
 | `CodeWords` | 4.0 新增、4.0.1（versionCode 42）重做：编码模式的候选填充——把词库词条按编码表反推成编码串并建前缀索引，键入编码时按编码前缀匹配词条；候选分档（整词精确 > 单字精确 > 词条前缀 / 单字前缀），词条没填中文释义时按编码表各段含义自动拼出默认释义；词索引按编码表 / 词库版本缓存（`classes3.dex`） |
 | `UpdateCenter` | 4.1 新增：设置页「其他」屏的「版本更新」区块与弹窗——线路列表（GitHub 官方 + 5 条镜像）、右上角矢量测速按钮（仪表盘图标）、逐线路转圈测速并平滑过渡为延迟毫秒数、点击线路后同一弹窗切换为下载界面（当前线路、进度条、已下载 / 总大小、速度、预估剩余时间、取消）、下载完成校验并调起系统安装程序、本版改动弹窗（`classes3.dex`） |
 | `UpdateProvider` | 4.1 新增：只读 ContentProvider（authority `com.conlang.ime.updatefiles`），把下载好的更新包以 `content://` 交给系统安装程序（`classes3.dex`） |
+| `UpdateCheck` | 4.1.1 新增：点「版本更新」后的版本检测与结果弹窗——「当前已是最新版」（执意更新 / 我已知晓）与「发现新版本」（暂不更新 / 立即更新），数据来自 GitHub API `releases/latest` 的 `tag_name` 与 `body`；单独打成 `classes4.dex` 并入 APK |
 | `ThemeToggle` | 3.9.3 新增：深浅色同窗口切换（截图 → 翻转主题 → 重建界面 → 圆形揭开 + 恢复滚动位置） |
 | `CrashLogApp` | 3.9.3 新增：Application 级全局异常捕获与启动打点，写诊断日志 |
 
@@ -510,6 +511,19 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 
 设置页「其他」屏里「Rime同文输入法导出(测试)」的下方新增「版本更新」区块，包含「版本更新」与「当前版本的修改」两个按钮。
 
+**版本检测（4.1.1 新增）**：点「版本更新」不再直接弹线路列表，而是先弹一个「版本更新 / 正在检测最新版本…」的小弹窗（左侧自绘旋转圆弧，说明「正在读取 GitHub Releases 的最新版本号与更新说明。」，右下角「取消」可中止检测）。检测在后台线程按顺序请求以下地址，直到有一个返回可用结果：
+
+1. `https://gh-proxy.com/https://api.github.com/repos/Mhiro-try/ConlangIME/releases/latest`
+2. `https://gh-proxy.org/https://api.github.com/repos/Mhiro-try/ConlangIME/releases/latest`
+3. `https://api.github.com/repos/Mhiro-try/ConlangIME/releases/latest`（官方，共享出口 IP 常被限流返回 403）
+4. `https://ghproxy.net/https://api.github.com/repos/Mhiro-try/ConlangIME/releases/latest`
+
+请求带 `User-Agent: ConlangIME-UpdateCheck` 与 `Accept: application/vnd.github+json`，连接 / 读取超时 6 s / 9 s；从返回的 JSON 取 `tag_name`（去掉前缀 `v`）与 `body`（Release 说明）。把版本名按 `.` 分段转成数字与当前 `versionName` 逐段比较（缺段按 0，`4.1` 与 `4.1.0` 视为相等）。三种结果：
+
+- **当前已是最新版**（最新版本 ≤ 当前）：弹「当前已是最新版」弹窗——顶部是强调色描边的圆形徽标（内为 ✓），下面居中标题「当前已是最新版」、强调色的 `v<当前版本>（versionCode N）`、灰色说明「没有检测到比当前更新的版本，无需更新。如仍要重新安装最新版，可点「执意更新」进入线路列表下载。」，右下角两个按钮「执意更新」（描边）与「我已知晓」（实心主按钮）。此时**不会**跳转到线路列表；点「我已知晓」关闭，点「执意更新」才进入原有的线路列表弹窗。
+- **发现新版本**（最新版本 > 当前）：弹「发现新版本」弹窗，样式与「当前版本的修改」相同——标题「发现新版本」，第一行强调色 `v<最新版本>（最新版本）`，第二行灰色「当前版本 v<当前版本>（versionCode N）」，中间是可滚动的最新版本更新说明（取自 Release 的 `body`：`#` 开头的标题行去掉井号、`- ` / `* ` 列表改成「· 」、去掉 `**` 与反引号；`body` 为空时显示「该版本没有填写更新说明…」，限高约屏幕一半），右下角「暂不更新」（描边）与「立即更新」（实心主按钮）。点「立即更新」关闭本弹窗并打开原有的线路列表弹窗（即 4.1 的下载流程）；点「暂不更新」关闭。
+- **检测失败**（所有地址都超时 / 非 200 / 解析失败）：弹「检查更新失败」弹窗，正文写明原因（如 `HTTP 403`、`TimeoutException`），右下角「取消」与「仍然更新」；点「仍然更新」仍可进入原有线路列表。
+
 **版本更新弹窗**：点「版本更新」弹出自绘圆角弹窗（与语言列表弹窗同一套样式：圆角卡片、标题、列表、分隔线、说明文字、右下角「关闭」，只是行尾没有红色 ×），列出下载最新安装包的 6 条线路：
 
 | 线路 | 地址 |
@@ -531,7 +545,7 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 
 **当前版本的修改**：点「当前版本的修改」弹出同款圆角弹窗，标题为「当前版本的修改」，顶部用强调色显示当前版本号与 versionCode，中间是可滚动的本版本更新内容（限高约屏幕一半），右下角「关闭」。内容为内置文本 `UpdateCenter.CHANGELOG`，随版本更新写入。
 
-**发布约定（维护者）**：版本更新下载的固定文件名是 `zaoyu-ime-latest.apk`，地址走 `releases/latest/download/`。每次发布新版本时，GitHub Release 除了版本化的 `zaoyu-ime-<版本>.apk` 外，还要把同一份 APK 以 `zaoyu-ime-latest.apk` 的名字一起上传，这样已安装的旧版本点「版本更新」时总能拿到最新安装包。下载后会校验包名，不会安装其他应用的 APK。
+**发布约定（维护者）**：版本更新下载的固定文件名是 `zaoyu-ime-latest.apk`，地址走 `releases/latest/download/`。每次发布新版本时，GitHub Release 除了版本化的 `zaoyu-ime-<版本>.apk` 外，还要把同一份 APK 以 `zaoyu-ime-latest.apk` 的名字一起上传，这样已安装的旧版本点「版本更新」时总能拿到最新安装包。下载后会校验包名，不会安装其他应用的 APK。4.1.1 起「发现新版本」弹窗显示的更新内容取自 GitHub Release 的说明正文（`body`），所以发布时请把本版更新说明写进 Release 说明里（Markdown 的 `#` 标题与 `-` 列表会转成纯文本显示）。
 
 <a id="sec-12"></a>
 
@@ -622,17 +636,17 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 - 主要代码：`com.conlang.ime`
 - 最低 SDK：24
 - 目标 SDK：34
-- 当前发布包：4.1（versionCode 43）
+- 当前发布包：4.1.1（versionCode 44）
 - 签名：AOSP testkey（公开测试密钥），APK Signature Scheme v1 + v2 + v3
 
 ### 15.2 发布包的命名与内容
 
-每个版本把 APK 与本 README 一起打成 tar.gz。当前版本的实际文件名是 `zaoyu-v4.1.tar.gz`，解压后是平铺的两个文件：
+每个版本把 APK 与本 README 一起打成 tar.gz。当前版本的实际文件名是 `zaoyu-v4.1.1.tar.gz`，解压后是平铺的两个文件：
 
 ```text
-zaoyu-v4.1.tar.gz
+zaoyu-v4.1.1.tar.gz
 ├── README.md
-└── 造语输入法-4.1.apk
+└── 造语输入法-4.1.1.apk
 ```
 
 3.7 起改用 `zaoyu-v<版本号>.tar.gz` 的平铺结构；更早的版本（≤3.6）用的是中文目录名，例如 `conlang_ime_3.6.tar.gz` 内含 `造语输入法V3.6/README.md` 与 `造语输入法-3.6.apk`。
@@ -653,6 +667,11 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 ## 16. 更新记录
 
 本节自 3.2 起逐版记录；3.2 之前的功能演进与踩坑复盘见 [17. 实现细节](#sec-17)。
+
+### 4.1.1（versionCode 44）
+
+- 完善了版本更新系统。
+- 版本号提升到 4.1.1（versionCode 44）。
 
 ### 4.1（versionCode 43）
 
@@ -1011,6 +1030,14 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 - **符号大全编辑（4.0 追加）**：`SymbolOrder` 只做数据，用 `symbol_panel` 这组 SharedPreferences 存 `category_order`（分类名列表）、`symbol_order`（分类 → 符号顺序）、`freq`（开关）与 `usage`（符号 → 上屏次数）；`categories(Context)` 按分类顺序和分类内手动顺序还原出 `SymbolData.Category` 列表，开启 `freq` 时再按 `usage` 做稳定降序排序，结果带版本号缓存，设置页改完下一次键盘重绘即生效。`SymbolPanelView.onDraw` 原来直接读 `SymbolData.CATEGORIES`，改为读 `SymbolOrder.categories(getContext())`；`ConlangImeService.onSymbolCommit` 在提交前调 `SymbolOrder.record` 累加次数（延迟写盘）。`SymbolEditor` 负责在 `SettingsPages.numberPage` 里追加「符号大全」标题、说明与编辑区：`SymbolEditorView` 复刻键盘里符号面板的标签条与符号格，长按分类标签左右拖动重排分类，长按符号拖动重排同一分类内的符号，改动即时写回 `SymbolOrder`；`SymbolEditor.createSwitch` 生成「符号按使用频率排序」开关，切换后写盘并刷新预览。`SettingsPages.numberPage` 只在原有「数字与符号页预览」之后追加这一块，其余页面未动。导航岛的裁切修复是在 `IslandBar` 构造函数 `setPadding` 之后补一句 `setClipToPadding(false)`，药丸及其晕影画到内边距区域时不再被 View 边界裁掉。
 - **编码模式词库（4.0 追加）**：新增 `CodeWords.fill(ctx, langId, composing, candidates, chinese)`，`ConlangImeService.refreshCandidates` 的编码分支改为调用它。它先用 `CodeDictEngine.queryPrefix(composing)` 给出原有编码表候选，再把 composing 按编码表做贪心最长匹配解析成上屏符号串（`CodeDictEngine.allEntries()` 构建 code→symbol 映射，逐位取最长可匹配编码，解析不动即停），用解析结果调 `ConlangDictEngine.queryPrefix(符号串)`，命中词条按「word=符号串、chinese=含义」追加到候选末尾（去重、上限 30）。词库文件仍是 `conlang_dict.txt`，条目 `12 你好` 由现有 `parseLine` 解析为 word=`12`、chinese=`你好`。**默认释义**：词条没写中文时调 `CodeWords.meaning(engine, composing, word)`——用 `allEntries()` 建 symbol→chinese 映射（最长符号优先），把词条本身逐段切开拼接各段中文，如 `12` → 你+好 = 你好、`123` → 你+好+吗 = 你好吗、`1212` → 你好你好；某段切不开就返回空串（候选栏按「显示空白占位符」开关显示 `○` 或留空）。词条自带含义时不调用 `meaning`。
 - **导航岛无级拖动与预选中（4.0 追加）**：`IslandBar` 新增 `dragStart()`、`dragMove(float)` 与 `downRawX / dragBaseL / dragReady / dragPillW / dragPre / dragTabL / dragTabR / expanded / pendingStart / pressRawX / tapIdx / noAnimPlace` 等字段。按下（`ACTION_DOWN`）时记录 `downRawX`、清 `dragReady` 与 `pendingPlace`、取消归位动画，用 `nearest(getX())` 记下按下的项 `tapIdx`，置 `expanded=true` 调 `style(tapIdx)` 并请求重排（`style` 在按住时把未选中项的页名设为 `INVISIBLE`——保留占位、宽度不变，所以拖动中药丸和标签不会因文字显隐而抖动，只有被选中那项 `VISIBLE`；松手后未选中项恢复 `GONE`，岛缩回常规宽度）；下一次 `onLayout` 里 `pendingStart` 触发 `dragStart()`：药丸宽度取 `tab0.width + 8 dp`，缓存四个 tab 的左右边界，`place(tapIdx,false)` 把药丸放到按下项，记 `dragBaseL = tabLeft(tapIdx) - 4 dp` 后置 `dragReady=true`。之后每次 `ACTION_MOVE` 调 `dragMove(rawX)`：`left = dragBaseL + (rawX - downRawX)`（夹在首尾 tab 外扩 4 dp 的范围内），直接写 `indicator` 的 `leftMargin / width / topMargin / height` 并重排，药丸连续跟手、宽度不变；再逐个算药丸与各 tab 的重叠宽度，取重叠最大的下标 `best`，与 `dragPre` 不同就更新 `dragPre` 并 `style(best)`（非当前项 → 黑白图标且页名隐藏；当前项 → 更深的强调色图标 + 页名；未达 50% 的原项保持药丸色）。`ACTION_UP` 时置 `noAnimPlace` 跳过归位动画、清展开状态，切到 `dragPre`（没拖动过则用 `tapIdx`），由 `switchTo` 触发 `place(page,false)` 吸附到目标项；未超过 50% 时 `dragPre` 仍是原页，于是回到原来的屏。`ACTION_CANCEL` 恢复原页样式。`onSizeChanged` 只调 `super`，拖动中或初始化时不会把药丸拉回原位；`Place.run` 在 `pendingPlace` 期间直接返回，避免旧动画抢位置。**页面切换与防闪烁**：`switchTo` 先 `setPage`（刷样式并安排药丸归位），若 `holder` 里已经是目标页（例如松手后没换页）就直接返回，不再 `removeAllViews` 重建；确实要换页时移除旧页、加上新页后把新页 `alpha` 直接设为 1，不再先设 0 再跑 140 ms 淡入，所以松手和点按切换都不再有空白闪烁。
+
+### 17.18 4.1.1 的实现：版本检测与两个弹窗
+
+- **为什么是 classes4.dex**：4.1 只有发布包没有源码，无法整体重编译，所以 4.1.1 的改动集中在一个新增类 `UpdateCheck`（编译后单独打成 `classes4.dex` 放进 APK 根目录，与原来的 `classes.dex / classes2.dex / classes3.dex` 平级，类名不重复）。原 `classes3.dex` 只改了两处 smali：`UpdateCenter$1.onClick` 里的 `invoke-static {...} UpdateCenter->showUpdateDialog` 改为 `UpdateCheck->start`；`UpdateCenter.CHANGELOG` 常量及其在 `showChangelogDialog` 中的 `const-string` 文案换成 4.1.1 的内容。`UpdateCenter.showUpdateDialog(Activity)` 仍保持 public 不变，`UpdateCheck` 在用户点「执意更新 / 立即更新 / 仍然更新」时调用它，打开 4.1 原有的线路列表 / 下载弹窗。
+- **检测线程**：`UpdateCheck.start(Activity)` 先弹加载弹窗（`dialogRoot` 复用 UpdateCenter 的样式：圆角 18 dp、`dialogBg` 底、`dialogStroke` 描边，标题「版本更新」；行内是 `Spinner` 自绘旋转圆弧——`onDraw` 画底环（alpha 48）+ 110° 圆弧，角度按 `uptimeMillis % 850` 推进并 `postInvalidateOnAnimation`；「取消」把 `cancelled[0]` 置 true 并 `dismiss`）。随后启动守护线程 `update-check`，依次对 4 个 API 地址做 `HttpURLConnection` 请求（6 s 连接 / 9 s 读取超时，`HttpURLConnection` 默认跟随 3xx），返回 200 时读取最多 512 KB 的响应体，用 `org.json.JSONObject` 取 `tag_name` 与 `body`，成功即 `return`；全部失败时把最后一次错误（如 `HTTP 403`、异常类名）带回主线程。主线程通过 `Handler(Looper.getMainLooper())` 回到 UI：`cancelled` 或 Activity 已 finishing / destroyed 就不弹；否则先关加载弹窗，再按 `compareVersion(latest, 当前 versionName)` 的正负分别弹「发现新版本」或「当前已是最新版」，检测失败弹「检查更新失败」。
+- **版本比较**：`normalizeVersion` 跳过前缀直到遇到数字，只保留数字和 `.`；按 `.` 切段逐段 `parseInt` 比较，短的一方缺段按 0（`4.1 == 4.1.0`）。
+- **弹窗样式**：`dialogRoot / buttonRow / dialogButton / present` 四个辅助方法按 `UpdateCenter` 同款参数复刻（`dialogButton(..., primary)` 的 primary 为 true 时用 `btnPrimaryBg` 实心底 + `btnPrimaryText` 字，false 时用 `Theme.buttonBg(ctx, btnBg, btnStroke, 10, 1)` 描边），弹窗宽度都是屏幕宽的 0.92、`Gravity.CENTER`、透明 window 背景，并调用 `SettingsActivity.applyFontToTreePublic` 套用用户导入的字体。「当前已是最新版」弹窗不用标题栏而是自绘居中布局：58 dp 直径的 `GradientDrawable.OVAL`（`keyFunc` 底色、`accentText` 描边 1.5 dp）里放一个强调色的 ✓，下面依次是 18 sp 粗体标题、12 sp 强调色版本行、13 sp 灰色说明，最后是右对齐按钮行（「执意更新」描边在左、「我已知晓」主按钮在右）。「发现新版本」弹窗复刻「当前版本的修改」结构（标题 + 强调色版本行 + 灰色当前版本行 + `MaxScroll` 限高 0.48×屏高 的滚动正文 + 按钮行「暂不更新」「立即更新」）；正文经 `cleanBody` 处理 Markdown：`#` 标题去井号、`- ` / `* ` 列表项换成「· 」、去掉 `**` 与反引号、去掉 `\r`。
+- **不改变的部分**：`Session` 的线路列表、测速、下载、校验、安装流程原样保留；`CONFIG`、词库、字体等一切照旧。
 
 <a id="sec-18"></a>
 
