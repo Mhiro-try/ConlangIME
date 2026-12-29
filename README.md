@@ -2,7 +2,7 @@
 
 > Android 独立造语输入法 · 三套内置键盘 + 无限扩展语言 · 全本地词库 · 离线可用
 
-当前版本：**4.1.1（versionCode 44）**
+当前版本：**4.1.2（versionCode 45）**
 
 ## 目录
 
@@ -30,7 +30,7 @@
 
 ## 0. 快速开始（安装与启用）
 
-1. **安装**：下载发布包 `zaoyu-v4.1.1.tar.gz`，解压后安装 `造语输入法-4.1.1.apk`（需要 Android 7.0 及以上；首次安装要允许「安装未知来源应用」）。
+1. **安装**：下载发布包 `zaoyu-v4.1.2.tar.gz`，解压后安装 `造语输入法-4.1.2.apk`（需要 Android 7.0 及以上；首次安装要允许「安装未知来源应用」）。
 2. **启用**：系统设置 → 语言和输入法 → 造语输入法 → 打开「启用」。
 3. **设为默认**：系统设置 → 语言和输入法 → 默认键盘 → 选择「造语输入法」；也可以在任意输入框点键盘上的「语言」键，长按「语言」键则打开系统输入法选择器来切换。
 4. **打开设置页**：系统设置 → 语言和输入法 → 造语输入法 → 设置，或直接点桌面上的应用图标；4.0 起也可以在没有预输入时点候选栏最右侧的圆形设置键直接进入。设置页底部是悬浮导航岛，分「语言」「数字」「其他」「重置」四屏（见 5.4）。
@@ -60,10 +60,10 @@
 |---|---|
 | 应用名 | 造语输入法 |
 | 包名 | `com.conlang.ime` |
-| 版本 | 4.1.1（versionCode 44） |
+| 版本 | 4.1.2（versionCode 45） |
 | 系统要求 | Android 7.0+（minSdk 24，targetSdk 34） |
 | 架构 | 纯 Java，无 native 库，不区分 arm / x86 |
-| 安装包 | 约 5.06 MiB（5,301,729 字节），其中约 96% 是中文词库 |
+| 安装包 | 约 5.07 MiB（5,314,099 字节），其中约 96% 是中文词库 |
 | 内置词库 | `assets/dict.txt`，约 11 MiB（11,376,073 字节），525,103 行 |
 | 权限 | 读写外部存储、`MANAGE_EXTERNAL_STORAGE`（仅外部目录模式使用）、`INTERNET`（仅版本更新测速 / 下载）、`REQUEST_INSTALL_PACKAGES`（安装下载的更新包） |
 | 数据目录 | 应用私有目录，或外部 `ConlangKey` 目录 |
@@ -105,7 +105,8 @@
 | `CodeWords` | 4.0 新增、4.0.1（versionCode 42）重做：编码模式的候选填充——把词库词条按编码表反推成编码串并建前缀索引，键入编码时按编码前缀匹配词条；候选分档（整词精确 > 单字精确 > 词条前缀 / 单字前缀），词条没填中文释义时按编码表各段含义自动拼出默认释义；词索引按编码表 / 词库版本缓存（`classes3.dex`） |
 | `UpdateCenter` | 4.1 新增：设置页「其他」屏的「版本更新」区块与弹窗——线路列表（GitHub 官方 + 5 条镜像）、右上角矢量测速按钮（仪表盘图标）、逐线路转圈测速并平滑过渡为延迟毫秒数、点击线路后同一弹窗切换为下载界面（当前线路、进度条、已下载 / 总大小、速度、预估剩余时间、取消）、下载完成校验并调起系统安装程序、本版改动弹窗（`classes3.dex`） |
 | `UpdateProvider` | 4.1 新增：只读 ContentProvider（authority `com.conlang.ime.updatefiles`），把下载好的更新包以 `content://` 交给系统安装程序（`classes3.dex`） |
-| `UpdateCheck` | 4.1.1 新增：点「版本更新」后的版本检测与结果弹窗——「当前已是最新版」（执意更新 / 我已知晓）与「发现新版本」（暂不更新 / 立即更新），数据来自 GitHub API `releases/latest` 的 `tag_name` 与 `body`；单独打成 `classes4.dex` 并入 APK |
+| `UpdateCheck` | 4.1.1 新增：点「更新版本」（原「版本更新」）后的版本检测与结果弹窗——「当前已是最新版」（执意更新 / 我已知晓）与「发现新版本」（暂不更新 / 立即更新），数据来自 GitHub API `releases/latest` 的 `tag_name` 与 `body`；单独打成 `classes4.dex` 并入 APK |
+| `P412` | 4.1.2 新增：「打开此项目GitHub」整行按钮、「版本信息」弹窗里的「查看历史版本修改」按钮、历史版本修改弹窗（圆角卡片列表 + 单版本详情，内置 3.2 ~ 4.1.2 各版本更新记录）；单独打成 `classes5.dex` 并入 APK |
 | `ThemeToggle` | 3.9.3 新增：深浅色同窗口切换（截图 → 翻转主题 → 重建界面 → 圆形揭开 + 恢复滚动位置） |
 | `CrashLogApp` | 3.9.3 新增：Application 级全局异常捕获与启动打点，写诊断日志 |
 
@@ -509,9 +510,9 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 
 ### 11.3 版本更新（4.1 新增）
 
-设置页「其他」屏里「Rime同文输入法导出(测试)」的下方新增「版本更新」区块，包含「版本更新」与「当前版本的修改」两个按钮。
+设置页「其他」屏里「Rime同文输入法导出(测试)」的下方是版本区块：4.1.1 起为「版本更新」区块，4.1.2 起名为「更新版本」区块，包含「更新版本」与「版本信息」两个按钮（4.1.2 起，原名「版本更新」「当前版本的修改」）；两个按钮下方还有一条整行的「打开此项目GitHub」按钮（4.1.2 新增），点击用手机默认浏览器打开 `https://github.com/Mhiro-try/ConlangIME`。
 
-**版本检测（4.1.1 新增）**：点「版本更新」不再直接弹线路列表，而是先弹一个「版本更新 / 正在检测最新版本…」的小弹窗（左侧自绘旋转圆弧，说明「正在读取 GitHub Releases 的最新版本号与更新说明。」，右下角「取消」可中止检测）。检测在后台线程按顺序请求以下地址，直到有一个返回可用结果：
+**版本检测（4.1.1 新增）**：点「更新版本」不再直接弹线路列表，而是先弹一个「更新版本 / 正在检测最新版本…」的小弹窗（左侧自绘旋转圆弧，说明「正在读取 GitHub Releases 的最新版本号与更新说明。」，右下角「取消」可中止检测）。检测在后台线程按顺序请求以下地址，直到有一个返回可用结果：
 
 1. `https://gh-proxy.com/https://api.github.com/repos/Mhiro-try/ConlangIME/releases/latest`
 2. `https://gh-proxy.org/https://api.github.com/repos/Mhiro-try/ConlangIME/releases/latest`
@@ -524,7 +525,7 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 - **发现新版本**（最新版本 > 当前）：弹「发现新版本」弹窗，样式与「当前版本的修改」相同——标题「发现新版本」，第一行强调色 `v<最新版本>（最新版本）`，第二行灰色「当前版本 v<当前版本>（versionCode N）」，中间是可滚动的最新版本更新说明（取自 Release 的 `body`：`#` 开头的标题行去掉井号、`- ` / `* ` 列表改成「· 」、去掉 `**` 与反引号；`body` 为空时显示「该版本没有填写更新说明…」，限高约屏幕一半），右下角「暂不更新」（描边）与「立即更新」（实心主按钮）。点「立即更新」关闭本弹窗并打开原有的线路列表弹窗（即 4.1 的下载流程）；点「暂不更新」关闭。
 - **检测失败**（所有地址都超时 / 非 200 / 解析失败）：弹「检查更新失败」弹窗，正文写明原因（如 `HTTP 403`、`TimeoutException`），右下角「取消」与「仍然更新」；点「仍然更新」仍可进入原有线路列表。
 
-**版本更新弹窗**：点「版本更新」弹出自绘圆角弹窗（与语言列表弹窗同一套样式：圆角卡片、标题、列表、分隔线、说明文字、右下角「关闭」，只是行尾没有红色 ×），列出下载最新安装包的 6 条线路：
+**线路列表弹窗**：经「更新版本」检测（或被「执意更新 / 立即更新 / 仍然更新」确认）后弹出自绘圆角弹窗（与语言列表弹窗同一套样式：圆角卡片、标题、列表、分隔线、说明文字、右下角「关闭」，只是行尾没有红色 ×），列出下载最新安装包的 6 条线路：
 
 | 线路 | 地址 |
 |---|---|
@@ -543,7 +544,9 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 - 安装包保存在应用专属外部目录 `Android/data/com.conlang.ime/files/update/zaoyu-ime-update.apk`（取不到外部目录时退回应用私有目录），通过 `UpdateProvider`（`content://com.conlang.ime.updatefiles/zaoyu-ime-update.apk`）以只读方式交给系统安装程序；Android 8.0 及以上若未开启「安装未知应用」，会先跳到该权限页，并提示开启后返回再点「安装」。
 - 4.1 起 `AndroidManifest.xml` 新增 `INTERNET` 与 `REQUEST_INSTALL_PACKAGES` 权限；除测速与下载线路外，应用不发起任何网络请求。
 
-**当前版本的修改**：点「当前版本的修改」弹出同款圆角弹窗，标题为「当前版本的修改」，顶部用强调色显示当前版本号与 versionCode，中间是可滚动的本版本更新内容（限高约屏幕一半），右下角「关闭」。内容为内置文本 `UpdateCenter.CHANGELOG`，随版本更新写入。
+**版本信息**：点「版本信息」（4.1.2 前叫「当前版本的修改」）弹出同款圆角弹窗，标题为「版本信息」，顶部用强调色显示当前版本号与 versionCode，中间是可滚动的本版本更新内容（限高约屏幕一半），右下角两个按钮：左边「查看历史版本修改」、右边「关闭」。内容为内置文本 `UpdateCenter.CHANGELOG`，随版本更新写入。
+
+**历史版本修改（4.1.2 新增）**：点「查看历史版本修改」弹出「历史版本修改」圆角弹窗：顶部一行灰字说明「共 N 个版本，点击任意一行查看该版本的完整更新内容。」，下面是可滚动（限高约 0.56 屏）的一排排圆角卡片（`inputBg` 底、`dialogStroke` 1 dp 描边、12 dp 圆角），每张卡片左上角是版本号 `v<版本>（versionCode N）`（14 sp 粗体），下面一行灰字是更新内容的前 20 个字加「…」（单行显示）；点击卡片打开该版本的详情弹窗（标题就是版本号，正文为该版本的完整更新内容，限高约 0.48 屏，右下角「返回列表」与「关闭」）。历史数据内置在 `P412` 的 `LABELS / TEXTS` 两个数组里，按版本倒序（4.1.2 → 3.2，共 23 条），内容取自本 README 第 16 节更新记录。
 
 **发布约定（维护者）**：版本更新下载的固定文件名是 `zaoyu-ime-latest.apk`，地址走 `releases/latest/download/`。每次发布新版本时，GitHub Release 除了版本化的 `zaoyu-ime-<版本>.apk` 外，还要把同一份 APK 以 `zaoyu-ime-latest.apk` 的名字一起上传，这样已安装的旧版本点「版本更新」时总能拿到最新安装包。下载后会校验包名，不会安装其他应用的 APK。4.1.1 起「发现新版本」弹窗显示的更新内容取自 GitHub Release 的说明正文（`body`），所以发布时请把本版更新说明写进 Release 说明里（Markdown 的 `#` 标题与 `-` 列表会转成纯文本显示）。
 
@@ -636,17 +639,17 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 - 主要代码：`com.conlang.ime`
 - 最低 SDK：24
 - 目标 SDK：34
-- 当前发布包：4.1.1（versionCode 44）
+- 当前发布包：4.1.2（versionCode 45）
 - 签名：AOSP testkey（公开测试密钥），APK Signature Scheme v1 + v2 + v3
 
 ### 15.2 发布包的命名与内容
 
-每个版本把 APK 与本 README 一起打成 tar.gz。当前版本的实际文件名是 `zaoyu-v4.1.1.tar.gz`，解压后是平铺的两个文件：
+每个版本把 APK 与本 README 一起打成 tar.gz。当前版本的实际文件名是 `zaoyu-v4.1.2.tar.gz`，解压后是平铺的两个文件：
 
 ```text
-zaoyu-v4.1.1.tar.gz
+zaoyu-v4.1.2.tar.gz
 ├── README.md
-└── 造语输入法-4.1.1.apk
+└── 造语输入法-4.1.2.apk
 ```
 
 3.7 起改用 `zaoyu-v<版本号>.tar.gz` 的平铺结构；更早的版本（≤3.6）用的是中文目录名，例如 `conlang_ime_3.6.tar.gz` 内含 `造语输入法V3.6/README.md` 与 `造语输入法-3.6.apk`。
@@ -667,6 +670,13 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 ## 16. 更新记录
 
 本节自 3.2 起逐版记录；3.2 之前的功能演进与踩坑复盘见 [17. 实现细节](#sec-17)。
+
+### 4.1.2（versionCode 45）
+
+- 「版本更新」改名为「更新版本」，「当前版本的修改」改名为「版本信息」（区块标题、按钮与弹窗标题同步改名）。
+- 「版本信息」弹窗新增「查看历史版本修改」：圆角卡片按版本倒序列出各版本更新内容，灰字预览更新内容前 20 个字，点击查看该版本全部内容（内置 3.2 ~ 4.1.2 共 23 个版本的更新记录）。
+- 「更新版本」「版本信息」下方新增一条整行按钮「打开此项目GitHub」，点击用手机默认浏览器打开 `https://github.com/Mhiro-try/ConlangIME`。
+- 版本号提升到 4.1.2（versionCode 45）。
 
 ### 4.1.1（versionCode 44）
 
@@ -1038,6 +1048,13 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 - **版本比较**：`normalizeVersion` 跳过前缀直到遇到数字，只保留数字和 `.`；按 `.` 切段逐段 `parseInt` 比较，短的一方缺段按 0（`4.1 == 4.1.0`）。
 - **弹窗样式**：`dialogRoot / buttonRow / dialogButton / present` 四个辅助方法按 `UpdateCenter` 同款参数复刻（`dialogButton(..., primary)` 的 primary 为 true 时用 `btnPrimaryBg` 实心底 + `btnPrimaryText` 字，false 时用 `Theme.buttonBg(ctx, btnBg, btnStroke, 10, 1)` 描边），弹窗宽度都是屏幕宽的 0.92、`Gravity.CENTER`、透明 window 背景，并调用 `SettingsActivity.applyFontToTreePublic` 套用用户导入的字体。「当前已是最新版」弹窗不用标题栏而是自绘居中布局：58 dp 直径的 `GradientDrawable.OVAL`（`keyFunc` 底色、`accentText` 描边 1.5 dp）里放一个强调色的 ✓，下面依次是 18 sp 粗体标题、12 sp 强调色版本行、13 sp 灰色说明，最后是右对齐按钮行（「执意更新」描边在左、「我已知晓」主按钮在右）。「发现新版本」弹窗复刻「当前版本的修改」结构（标题 + 强调色版本行 + 灰色当前版本行 + `MaxScroll` 限高 0.48×屏高 的滚动正文 + 按钮行「暂不更新」「立即更新」）；正文经 `cleanBody` 处理 Markdown：`#` 标题去井号、`- ` / `* ` 列表项换成「· 」、去掉 `**` 与反引号、去掉 `\r`。
 - **不改变的部分**：`Session` 的线路列表、测速、下载、校验、安装流程原样保留；`CONFIG`、词库、字体等一切照旧。
+
+### 17.19 4.1.2 的实现：改名、GitHub 按钮与历史版本弹窗
+
+- **仍以「新增类 + 原 smali 小挂接」实现**：新增 `P412`，编译后单独打成 `classes5.dex` 并入 APK（与 4.1.1 的 `classes4.dex`（`UpdateCheck`）平级，类名不重复）。原 `classes3.dex` 的 `UpdateCenter.smali` 改了：`create()` 里标题与按钮共用的 `const-string "版本更新"` → 「更新版本」、第二个按钮字符串「当前版本的修改」→「版本信息」，`showChangelogDialog()` 的弹窗标题字符串 →「版本信息」，`CHANGELOG` 常量与正文 `const-string` → 4.1.2 文案；另在 `create()` 末尾（`return-object v0` 前）插一行 `invoke-static {v0}, L…P412;->addGitHubButton(LinearLayout)V`，在 `showChangelogDialog()` 的 `applyFont` 前插 `invoke-static {p0, v0}, L…P412;->addHistoryButton(Activity, LinearLayout)V`。`UpdateCheck` 重新编译了一份，只把加载弹窗标题「版本更新」改成「更新版本」。
+- **两个挂接点的寄存器细节**：`create()` 末尾 `p0` 已被 `move-result-object p0`（第二个按钮）占用，所以 `addGitHubButton` 只接一个参数——区块容器 `v0`，内部用 `(Activity) section.getContext()` 拿 Activity；`showChangelogDialog()` 里 `v1` 在 `getChildAt(0)`（给「关闭」按钮 `setTag(dialog)`）之后已被改写为按钮本身，所以 `addHistoryButton(Activity, LinearLayout root)` 接的是弹窗根视图，用 `root.getChildAt(root.getChildCount() - 1)` 找到按钮行，再 `addView(button, 0)` 插到「关闭」左边。插入时机在 `setTag` 之后，因此「关闭」按钮取 tag 的逻辑不受影响。
+- **GitHub 按钮**：`Theme.buttonBg(act, btnBg, btnStroke, 8, 1)` 同款描边按钮、文字「打开此项目GitHub」、`MATCH_PARENT × WRAP_CONTENT` 整行；点击 `new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Mhiro-try/ConlangIME"))` 并 `addCategory(CATEGORY_BROWSABLE)`，`startActivity` 包在 try/catch 里（无浏览器时不崩溃）。
+- **历史版本弹窗**：`P412.LABELS / TEXTS` 两个静态数组存标签（`v4.1.2（versionCode 45）`…）与完整内容（从 README 第 16 节更新记录按版本倒序生成，共 23 条）；`showHistory(Activity)` 用 `dialogRoot("历史版本修改")` + 灰字说明 + `MaxScroll`（限高 0.56 屏）包一个纵向 `LinearLayout`，每行 `buildRow` 构造：`GradientDrawable`（`inputBg` 底色、`dialogStroke` 1 dp 描边、12 dp 圆角、内边距 14/10 dp）里两行 `TextView`——版本号 14 sp 粗体 `textPrimary`、预览 12 sp `textMuted` 单行（`preview()` 把内容换行折成空格去重后取前 20 个字符加「…」）；点击行调 `showOne(act, index)`：标题为版本号、可滚动正文（0.48 屏）加「返回列表」「关闭」两个按钮，「返回列表」关掉详情再 `showHistory(act)`。按钮样式与弹窗圆角/描边/宽度 0.92 屏等参数与 `UpdateCenter` 同款，最后同样调用 `SettingsActivity.applyFontToTreePublic` 套用用户字体。
 
 <a id="sec-18"></a>
 
