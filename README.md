@@ -63,7 +63,7 @@
 | 版本 | 4.1.3（versionCode 46） |
 | 系统要求 | Android 7.0+（minSdk 24，targetSdk 34） |
 | 架构 | 纯 Java，无 native 库，不区分 arm / x86 |
-| 安装包 | 约 5.07 MiB（5,322,243 字节），其中约 96% 是中文词库 |
+| 安装包 | 约 5.12 MiB（5,363,585 字节），其中约 96% 是中文词库 |
 | 内置词库 | `assets/dict.txt`，约 11 MiB（11,376,073 字节），525,103 行 |
 | 权限 | 读写外部存储、`MANAGE_EXTERNAL_STORAGE`（仅外部目录模式使用）、`INTERNET`（仅版本更新测速 / 下载）、`REQUEST_INSTALL_PACKAGES`（安装下载的更新包） |
 | 数据目录 | 应用私有目录，或外部 `ConlangKey` 目录 |
@@ -592,6 +592,8 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 ### 深色模式（2.8.1 新增，2.9 完善）
 
 - 设置页右上角有一个**圆形切换按钮**：强调色圆底，亮色模式下显示 ☀️，深色模式下显示 🌕，点一下立即切换（过渡为圆形扩散：旧界面快照从按钮圆心向外被圆形擦除，露出新主题界面；3.9.3 起切换在同一窗口内完成，滚动位置保持不变）；
+- 4.1.3 起该切换按钮左边固定新增一个同款圆形「文/A」按钮（「文」缩小放左上、「A」缩小放右上，比例参考 Google 翻译图标）：设置页各屏、首次启动的模板选择页与「添加语言」页都会随深浅色切换按钮一起出现；点击弹出六种界面语言（简体字–中国大陆、正體字–中國台灣、English–US、日本語–日本、한국어–대한민국、廣東話 (Cantonese)–香港），选定后界面文字立即切换为对应语言，翻译用内置离线词典完成，不联网；选中的语言保存在 `conlang_ime_prefs` 的 `ui_lang`，默认简体中文；
+- 4.1.3 修复浅色模式下**符号大全**面板发灰偏暗的问题：面板底色、分类栏、符号键、分隔线与按下态改为跟随当前强调色从键盘配色派生（与亮色键盘的浅强调色底一致），不再是写死的灰色；深色模式配色不变；
 - 深色模式是**全局**的：造语 / 中文 / 英文三套键盘、候选栏、Shift 预览、变体面板、数字与符号页、符号大全面板、设置页、编辑对话框与实时预览全部同步换色；
 - 深色模式的强调色为**深绿 `#1B5E20`**（Shift 激活键、候选药丸、符号面板强调、下拉与控件高亮一致）；设置页按钮为深绿底 + 浅绿描边与浅字；
 - 选择保存在 `conlang_ime_prefs` 的 `dark_mode` 布尔项中，重启应用后保持；首次启动模板选择页同样带有该圆形按钮；
@@ -674,6 +676,8 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 ### 4.1.3（versionCode 46）
 
 - 优化「历史版本修改」的查看体验。
+- 修复浅色模式下「符号大全」面板配色没有随主题走色、整体发灰偏暗的问题：符号面板、分类栏、符号键与分隔线改为与亮色键盘同一套强调色系，深色模式配色不受影响。
+- 设置页右上角深浅色切换按钮左边新增「文/A」翻译按钮（首次启动的模板选择页与添加语言页也一并显示）：点开可选 简体字–中国大陆、正體字–中國台灣、English–US、日本語–日本、한국어–대한민국、廣東話 (Cantonese)–香港；选定后按钮、标题、开关、弹窗与键盘上的提示文字立即切换成对应语言，译文来自内置的离线词典，不联网。
 
 ### 4.1.2（versionCode 45）
 
@@ -1215,6 +1219,14 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 
 - **只关详情、不重建列表**：4.1.2 里详情弹窗（`P412.showOne`）的「返回列表」监听器（`P412$6`）在 `onClick` 里先 `P412.access$1(holder[0])` 关掉详情弹窗，又调用 `P412.access$0(activity)`（即 `showHistory(Activity)`）重新弹一个列表弹窗——新弹窗从顶部开始，看起来就是闪一下并回到列表顶部。4.1.3 删掉 `P412$6.onClick` 里重开 `showHistory` 的两行（`iget-object … val$activity` 与 `invoke-static … access$0`），只保留关闭详情弹窗；列表弹窗在打开详情时本来就没有被关掉（`P412$5` 只调 `access$8` → `showOne`），只是被盖在下面，关掉详情后原样露出，滚动位置保持不变。「关闭」按钮（`P412$7`）行为不变。
 - **版本号与变更**：`apktool.yml` 的 `versionName` 4.1.2 → 4.1.3、`versionCode` 45 → 46；`UpdateCenter` 的 `CHANGELOG` 常量与 `showChangelogDialog` 的正文 `const-string` 改为 4.1.3 文案；`classes5.dex`（`P412` / `P413`）随 APK 重新打包，签名沿用 AOSP testkey。
+
+### 17.21 4.1.3 的实现（二）：符号大全亮色配色与界面语言切换
+
+- **符号大全亮色配色**：`ThemeTint.apply(boolean)` 的浅色分支里，`symbolBg / symbolBar / symbolPressed / symbolShadow / symbolDim / symbolSep / symbolKey / symbolAccent / symbolAccentPressed / symbolBtnText / symbolTabActive` 原先写死了一组灰值（如 `symbolBg = #D1D5DB`），与随强调色派生的亮色键盘配色不一致，所以深色正常、浅色发灰。现改为与键盘同一套派生值：`symbolBg = kbBg`（强调色混白 0.91）、`symbolBar = keyFunc`、`symbolKey` 为白、`symbolPressed = keyPressed`、`symbolShadow = keyShadow`、`symbolAccent / symbolAccentPressed` 取强调色及其按下态、`symbolSep = candSep`、`symbolDim` 保留深灰、`symbolTabActive` 用白色；`Theme.symbolBg` 等静态字段运行时由 `ThemeTint.apply` 覆盖，`SymbolPanelView / SymbolEditorView / 键盘根背景` 无需改动即同步换色；深色分支未动。
+- **挂钩方式（无源码，apktool + 新增类）**：新增 `com.conlang.ime.Tr` 编成独立的 `classes6.dex` 放进 APK；原 smali 中 12 处 `Theme.sync` 调用改为 `Tr.sync`（内部先调 `Theme.sync` 再读 `ui_lang` 初始化词典），151 处 `setText(CharSequence)`、2 处 `setHint`、31 处 `Canvas.drawText(String,float,float,Paint)`、78 处 `Toast.makeText` 改为 `Tr.setText / setHint / drawText / toast` 静态转发，先查词典再交给原方法；`EditText` 的 `setText` 跳过（避免把用户输入或词条名翻译掉），查不到译文时原样返回中文。
+- **「文/A」按钮**：`Tr.button(Context)` 自绘 48 dp 圆形 `View`（`toggleBg` 底、`toggleStroke` 描边、`onAccent` 字色，与深浅色切换圆钮同款），`onDraw` 里用粗体在左上画 `W×0.30` 的「文」、右上画 `W×0.34` 的「A」，右边距 8 dp；在 `SettingsActivity.wrapWithToggle` 的顶部按钮行里插到 `darkToggleButton()` 之前，所以设置页四个屏、模板选择页、添加语言页都自动带上它（这些页面共用同一个包装函数）。
+- **语言弹窗**：点击按钮弹出圆角 `Dialog`（`dialogBg` 底、`dialogStroke` 描边、18 dp 圆角、宽 0.86 屏、标题「翻译语言」），六行选项为 `简体字–中国大陆 / 正體字–中國台灣 / English–US / 日本語–日本 / 한국어–대한민국 / 廣東話 (Cantonese)–香港`（粤语存在多种写法，按约定用半角括号补英文；韩文按韩国国立国语院惯例只在同音异义容易混淆时才加汉字，界面语言选项不加注）；韩国语选项保持「한국어–대한민국」，当前语言加粗、用强调色并带 ✓；选中后写入 `conlang_ime_prefs` 的 `ui_lang`（`zh-CN / zh-TW / en / ja / ko / yue`），清空词典缓存并 `Activity.recreate()` 让全部界面按新语言重建。
+- **离线词典**：`assets/i18n/{en,zh-TW,ja,ko,yue}.tsv`，每行 `中文<TAB>译文`，按枚举出的界面里全部中文可见文案（按钮、标题、开关、提示、Toast、键盘/候选栏绘制文字，378 条，另加标题键「翻译语言」）逐条人工编写，均为项目内自行翻译，没有调用任何在线翻译服务；`Tr` 首次用到时读入 `HashMap` 缓存，长篇说明与更新日志不入词典、保持中文原样。
 
 <a id="sec-18"></a>
 
