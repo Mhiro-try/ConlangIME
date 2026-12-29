@@ -522,7 +522,7 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 请求带 `User-Agent: ConlangIME-UpdateCheck` 与 `Accept: application/vnd.github+json`，连接 / 读取超时 6 s / 9 s；从返回的 JSON 取 `tag_name`（去掉前缀 `v`）与 `body`（Release 说明）。把版本名按 `.` 分段转成数字与当前 `versionName` 逐段比较（缺段按 0，`4.1` 与 `4.1.0` 视为相等）。三种结果：
 
 - **当前已是最新版**（最新版本 ≤ 当前）：弹「当前已是最新版」弹窗——顶部是强调色描边的圆形徽标（内为 ✓），下面居中标题「当前已是最新版」、强调色的 `v<当前版本>（versionCode N）`、灰色说明「没有检测到比当前更新的版本，无需更新。如仍要重新安装最新版，可点「执意更新」进入线路列表下载。」，右下角两个按钮「执意更新」（描边）与「我已知晓」（实心主按钮）。此时**不会**跳转到线路列表；点「我已知晓」关闭，点「执意更新」才进入原有的线路列表弹窗。
-- **发现新版本**（最新版本 > 当前）：弹「发现新版本」弹窗，样式与「当前版本的修改」相同——标题「发现新版本」，第一行强调色 `v<最新版本>（最新版本）`，第二行灰色「当前版本 v<当前版本>（versionCode N）」，中间是可滚动的最新版本更新说明（取自 Release 的 `body`：`#` 开头的标题行去掉井号、`- ` / `* ` 列表改成「· 」、去掉 `**` 与反引号；`body` 为空时显示「该版本没有填写更新说明…」，限高约屏幕一半），右下角「暂不更新」（描边）与「立即更新」（实心主按钮）。点「立即更新」关闭本弹窗并打开原有的线路列表弹窗（即 4.1 的下载流程）；点「暂不更新」关闭。
+- **发现新版本**（最新版本 > 当前）：弹「发现新版本」弹窗，样式与「当前版本的修改」相同——标题「发现新版本」，第一行强调色 `v<最新版本>（最新版本）`，第二行灰色「当前版本 v<当前版本>（versionCode N）」，中间是可滚动的最新版本更新说明（取自 Release 的 `body`：`#` 开头的标题行整行跳过、`- ` / `* ` 列表改成「· 」、遇到「下载：…」发布说明行截止、空行丢弃、去掉 `**` 与反引号；`body` 为空时显示「该版本没有填写更新说明…」，限高约屏幕一半），右下角「暂不更新」（描边）与「立即更新」（实心主按钮）。点「立即更新」关闭本弹窗并打开原有的线路列表弹窗（即 4.1 的下载流程）；点「暂不更新」关闭。
 - **检测失败**（所有地址都超时 / 非 200 / 解析失败）：弹「检查更新失败」弹窗，正文写明原因（如 `HTTP 403`、`TimeoutException`），右下角「取消」与「仍然更新」；点「仍然更新」仍可进入原有线路列表。
 
 **线路列表弹窗**：经「更新版本」检测（或被「执意更新 / 立即更新 / 仍然更新」确认）后弹出自绘圆角弹窗（与语言列表弹窗同一套样式：圆角卡片、标题、列表、分隔线、说明文字、右下角「关闭」，只是行尾没有红色 ×），列出下载最新安装包的 6 条线路：
@@ -673,10 +673,11 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 
 ### 4.1.2（versionCode 45）
 
-- 「版本更新」改名为「更新版本」，「当前版本的修改」改名为「版本信息」（区块标题、按钮与弹窗标题同步改名）。
-- 「版本信息」弹窗新增「查看历史版本修改」：圆角卡片按版本倒序列出各版本更新内容，灰字预览更新内容前 20 个字，点击查看该版本全部内容（内置 3.2 ~ 4.1.2 共 23 个版本的更新记录）。
-- 「更新版本」「版本信息」下方新增一条整行按钮「打开此项目GitHub」，点击用手机默认浏览器打开 `https://github.com/Mhiro-try/ConlangIME`。
-- 版本号提升到 4.1.2（versionCode 45）。
+- 设置页「其他」屏的版本区块（原「版本更新」区块）改名「更新版本」；区块里两个按钮「版本更新」「当前版本的修改」同步改名为「更新版本」「版本信息」，弹窗标题也改为「版本信息」。
+- 「版本信息」弹窗右下角在「关闭」左边新增「查看历史版本修改」按钮：点开是「历史版本修改」弹窗，用一排排圆角卡片按版本倒序列出各版本更新内容（内置 3.2 ~ 4.1.2 共 23 个版本的更新记录），每张卡片左上角是版本号与 versionCode，下面用灰字预览更新内容前 20 个字；点任意一张卡片进入该版本的详情弹窗，查看该版本的全部更新内容，右下角「返回列表」与「关闭」。
+- 「更新版本」「版本信息」两个按钮下方新增一条整行的「打开此项目GitHub」按钮：点击用手机默认浏览器打开项目主页 `https://github.com/Mhiro-try/ConlangIME` 。
+- 「发现新版本」弹窗的更新说明改用新版切分：不再显示 Release 标题行与「下载：…」发布说明段，只保留本版的更新要点（「- 」列表转成「· 」），条目之间不再夹杂空行。
+- 版本号 4.1.2（versionCode 45）。
 
 ### 4.1.1（versionCode 44）
 
@@ -1046,7 +1047,7 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 - **为什么是 classes4.dex**：4.1 只有发布包没有源码，无法整体重编译，所以 4.1.1 的改动集中在一个新增类 `UpdateCheck`（编译后单独打成 `classes4.dex` 放进 APK 根目录，与原来的 `classes.dex / classes2.dex / classes3.dex` 平级，类名不重复）。原 `classes3.dex` 只改了两处 smali：`UpdateCenter$1.onClick` 里的 `invoke-static {...} UpdateCenter->showUpdateDialog` 改为 `UpdateCheck->start`；`UpdateCenter.CHANGELOG` 常量及其在 `showChangelogDialog` 中的 `const-string` 文案换成 4.1.1 的内容。`UpdateCenter.showUpdateDialog(Activity)` 仍保持 public 不变，`UpdateCheck` 在用户点「执意更新 / 立即更新 / 仍然更新」时调用它，打开 4.1 原有的线路列表 / 下载弹窗。
 - **检测线程**：`UpdateCheck.start(Activity)` 先弹加载弹窗（`dialogRoot` 复用 UpdateCenter 的样式：圆角 18 dp、`dialogBg` 底、`dialogStroke` 描边，标题「版本更新」；行内是 `Spinner` 自绘旋转圆弧——`onDraw` 画底环（alpha 48）+ 110° 圆弧，角度按 `uptimeMillis % 850` 推进并 `postInvalidateOnAnimation`；「取消」把 `cancelled[0]` 置 true 并 `dismiss`）。随后启动守护线程 `update-check`，依次对 4 个 API 地址做 `HttpURLConnection` 请求（6 s 连接 / 9 s 读取超时，`HttpURLConnection` 默认跟随 3xx），返回 200 时读取最多 512 KB 的响应体，用 `org.json.JSONObject` 取 `tag_name` 与 `body`，成功即 `return`；全部失败时把最后一次错误（如 `HTTP 403`、异常类名）带回主线程。主线程通过 `Handler(Looper.getMainLooper())` 回到 UI：`cancelled` 或 Activity 已 finishing / destroyed 就不弹；否则先关加载弹窗，再按 `compareVersion(latest, 当前 versionName)` 的正负分别弹「发现新版本」或「当前已是最新版」，检测失败弹「检查更新失败」。
 - **版本比较**：`normalizeVersion` 跳过前缀直到遇到数字，只保留数字和 `.`；按 `.` 切段逐段 `parseInt` 比较，短的一方缺段按 0（`4.1 == 4.1.0`）。
-- **弹窗样式**：`dialogRoot / buttonRow / dialogButton / present` 四个辅助方法按 `UpdateCenter` 同款参数复刻（`dialogButton(..., primary)` 的 primary 为 true 时用 `btnPrimaryBg` 实心底 + `btnPrimaryText` 字，false 时用 `Theme.buttonBg(ctx, btnBg, btnStroke, 10, 1)` 描边），弹窗宽度都是屏幕宽的 0.92、`Gravity.CENTER`、透明 window 背景，并调用 `SettingsActivity.applyFontToTreePublic` 套用用户导入的字体。「当前已是最新版」弹窗不用标题栏而是自绘居中布局：58 dp 直径的 `GradientDrawable.OVAL`（`keyFunc` 底色、`accentText` 描边 1.5 dp）里放一个强调色的 ✓，下面依次是 18 sp 粗体标题、12 sp 强调色版本行、13 sp 灰色说明，最后是右对齐按钮行（「执意更新」描边在左、「我已知晓」主按钮在右）。「发现新版本」弹窗复刻「当前版本的修改」结构（标题 + 强调色版本行 + 灰色当前版本行 + `MaxScroll` 限高 0.48×屏高 的滚动正文 + 按钮行「暂不更新」「立即更新」）；正文经 `cleanBody` 处理 Markdown：`#` 标题去井号、`- ` / `* ` 列表项换成「· 」、去掉 `**` 与反引号、去掉 `\r`。
+- **弹窗样式**：`dialogRoot / buttonRow / dialogButton / present` 四个辅助方法按 `UpdateCenter` 同款参数复刻（`dialogButton(..., primary)` 的 primary 为 true 时用 `btnPrimaryBg` 实心底 + `btnPrimaryText` 字，false 时用 `Theme.buttonBg(ctx, btnBg, btnStroke, 10, 1)` 描边），弹窗宽度都是屏幕宽的 0.92、`Gravity.CENTER`、透明 window 背景，并调用 `SettingsActivity.applyFontToTreePublic` 套用用户导入的字体。「当前已是最新版」弹窗不用标题栏而是自绘居中布局：58 dp 直径的 `GradientDrawable.OVAL`（`keyFunc` 底色、`accentText` 描边 1.5 dp）里放一个强调色的 ✓，下面依次是 18 sp 粗体标题、12 sp 强调色版本行、13 sp 灰色说明，最后是右对齐按钮行（「执意更新」描边在左、「我已知晓」主按钮在右）。「发现新版本」弹窗复刻「当前版本的修改」结构（标题 + 强调色版本行 + 灰色当前版本行 + `MaxScroll` 限高 0.48×屏高 的滚动正文 + 按钮行「暂不更新」「立即更新」）；正文经 `cleanBody` 处理 Release 说明：去掉 `\r`，逐行 trim 后空行丢弃；`#` 开头的标题行整行跳过（弹窗上方已有「vX（最新版本）」与「当前版本 vY（versionCode N）」）；遇到「下载：」/「下载:」开头的发布说明行直接截止；`- ` / `* ` 列表项换成「· 」；去掉 `**` 与反引号；非空行用 `\n` 连接返回。
 - **不改变的部分**：`Session` 的线路列表、测速、下载、校验、安装流程原样保留；`CONFIG`、词库、字体等一切照旧。
 
 ### 17.19 4.1.2 的实现：改名、GitHub 按钮与历史版本弹窗
