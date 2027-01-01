@@ -4,7 +4,7 @@
 
 > Android 獨立造語輸入法 · 三套內置鍵盤 + 無限加語言 · 全本機詞庫 · 離線都用得
 
-而家版本：**4.1.7（versionCode 50）**
+而家版本：**4.1.8（versionCode 51）**
 
 ## 目錄
 
@@ -25,7 +25,7 @@
 
 ## 0. 快啲開始
 
-1. **安裝**：下載發佈包 `zaoyu-v4.1.7.tar.gz`，解壓之後裝 `造语输入法-4.1.7.apk`（要 Android 7.0 或以上；第一次裝要俾「安裝未知來源應用程式」）。
+1. **安裝**：下載發佈包 `zaoyu-v4.1.8.tar.gz`，解壓之後裝 `造语输入法-4.1.8.apk`（要 Android 7.0 或以上；第一次裝要俾「安裝未知來源應用程式」）。
 2. **啟用**：設定 → 語言及輸入 → 造語輸入法 → 開咗「啟用」。
 3. **設做預設**：設定 → 語言及輸入 → 預設鍵盤 → 揀「造語輸入法」；又或者喺任何輸入框撳鍵盤上面嘅「語言」鍵，長按「語言」鍵就會開系統輸入法選擇器。
 4. **開設定頁**：設定 → 語言及輸入 → 造語輸入法 → 設定，或者直接撳桌面嘅應用程式圖示；4.0 起，冇預輸入嗰陣可以撳候選列最右邊嘅圓形設定鍵直接入。設定頁底部係浮動導覽列，分「語言」「數字」「其他」「重設」四頁。
@@ -53,7 +53,7 @@
 |---|---|
 | 應用程式名 | 造语输入法（造語輸入法 / Conlang IME） |
 | Package 名 | `com.conlang.ime` |
-| 版本 | 4.1.7（versionCode 50） |
+| 版本 | 4.1.8（versionCode 51） |
 | 系統要求 | Android 7.0 以上（minSdk 24，targetSdk 34） |
 | 架構 | 純 Java，冇 native library，arm / x86 都用得 |
 | 安裝包大細 | 約 5.15 MiB（5,396,156 bytes） |
@@ -154,7 +154,7 @@ ni    你
 hm    们
 ```
 
-候選會顯示上屏符號，上面用細灰字顯示釋義；開咗打詞模式之後，除咗編碼表嘅單字候選，仲會顯示用已打編碼做前綴比對嘅詞庫詞條（完整詞 → 單字完整 → 詞條前綴 → 單字前綴）。
+候選會顯示上屏符號，上面用細灰字顯示釋義；開咗打詞模式之後，除咗編碼表嘅單字候選，仲會顯示用已打編碼做前綴比對嘅詞庫詞條（完整詞 → 單字完整 → 詞條前綴 → 單字前綴）。同一個編碼可以對應多個上屏符號（重碼）：條目用「編碼 + 上屏符號」做鍵，`㇄㇃ や` 同 `㇄㇃ ゃ` 一齊匯入都會保留晒，一齊出現喺候選列（4.1.8）。
 
 <a id="sec-6"></a>
 
@@ -205,9 +205,9 @@ hm    们
 - GitHub 儲存庫：<https://github.com/Mhiro-try/ConlangIME>
 - 發佈版本一覽：<https://github.com/Mhiro-try/ConlangIME/releases>
 - 最新版本（應用程式內更新用）：<https://github.com/Mhiro-try/ConlangIME/releases/latest/download/zaoyu-ime-latest.apk>
-- 而家嘅版本頁：<https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.1.7>
-- 發佈包：儲存庫根目錄嘅 `zaoyu-v4.1.7.tar.gz`（入面有呢份 README 同 `造语输入法-4.1.7.apk`）
-- 版本化 APK：v4.1.7 發佈頁嘅 `zaoyu-ime-4.1.7.apk`；`zaoyu-ime-latest.apk` 係同一個檔嘅固定下載名
+- 而家嘅版本頁：<https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.1.8>
+- 發佈包：儲存庫根目錄嘅 `zaoyu-v4.1.8.tar.gz`（入面有呢份 README 同 `造语输入法-4.1.8.apk`）
+- 版本化 APK：v4.1.8 發佈頁嘅 `zaoyu-ime-4.1.8.apk`；`zaoyu-ime-latest.apk` 係同一個檔嘅固定下載名
 
 由 4.1.6 或者更早嘅 4.1.x 更新：用同一條 AOSP testkey 簽章，可以直接覆蓋安裝，設定同詞庫都會留低。
 
@@ -216,7 +216,7 @@ hm    们
 ## 10. 版本同建置
 
 - Package：`com.conlang.ime`
-- 而家版本：4.1.7（versionCode 50）
+- 而家版本：4.1.8（versionCode 51）
 - minSdk 24 / targetSdk 34
 - 簽章：AOSP testkey（公開測試金鑰），APK Signature Scheme v2 + v3
 - 用 apktool 拆開已發佈嘅 4.1.6 APK 改 smali，再經 zipalign 並用原本 testkey 重新簽章建置
@@ -227,7 +227,7 @@ hm    们
 
 ## 11. 完整文件
 
-呢頁係廣東話摘要版。完整內容——架構、生命週期、按鍵模型、編碼輸入規則、同文匯出、資料儲存、相容性、1.0 到 4.1.7 嘅完整更新記錄（§16）同開發者實作細節（§17）——都維護喺簡體中文 README：
+呢頁係廣東話摘要版。完整內容——架構、生命週期、按鍵模型、編碼輸入規則、同文匯出、資料儲存、相容性、1.0 到 4.1.8 嘅完整更新記錄（§16）同開發者實作細節（§17）——都維護喺簡體中文 README：
 
 - [完整中文 README（有更新記錄同實作細節）](README.md)
 - [更新記錄（Changelog）](README.md#sec-16)
