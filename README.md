@@ -1,10 +1,8 @@
 # 造语输入法
 
-**简体中文** | [正體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [廣東話](README.yue.md)
-
 > Android 独立造语输入法 · 三套内置键盘 + 无限扩展语言 · 全本地词库 · 离线可用
 
-当前版本：**4.1.7（versionCode 50）**
+当前版本：**4.1.8（versionCode 51）**
 
 ## 目录
 
@@ -32,7 +30,7 @@
 
 ## 0. 快速开始（安装与启用）
 
-1. **安装**：下载发布包 `zaoyu-v4.1.7.tar.gz`，解压后安装 `造语输入法-4.1.7.apk`（需要 Android 7.0 及以上；首次安装要允许「安装未知来源应用」）。
+1. **安装**：下载发布包 `zaoyu-v4.1.8.tar.gz`，解压后安装 `造语输入法-4.1.8.apk`（需要 Android 7.0 及以上；首次安装要允许「安装未知来源应用」）。
 2. **启用**：系统设置 → 语言和输入法 → 造语输入法 → 打开「启用」。
 3. **设为默认**：系统设置 → 语言和输入法 → 默认键盘 → 选择「造语输入法」；也可以在任意输入框点键盘上的「语言」键，长按「语言」键则打开系统输入法选择器来切换。
 4. **打开设置页**：系统设置 → 语言和输入法 → 造语输入法 → 设置，或直接点桌面上的应用图标；4.0 起也可以在没有预输入时点候选栏最右侧的圆形设置键直接进入。设置页底部是悬浮导航岛，分「语言」「数字」「其他」「重置」四屏（见 5.4）。
@@ -293,7 +291,7 @@ hm    们
 - 词条编码索引按「编码表版本 + 词库版本」缓存，只有编码表或词库内容变化（导入、快捷写入、删除、文件被改动后重载）才重建，按键时只做前缀查询。
 - **APP 端「编码表」区（3.2 新增，3.3 调整位置与快捷写入）**：选中编码输入语言时，设置页「字体」下方、造语词库之前出现「编码表」块，其他语言自动收起：
   - 状态行：`编码表（语言名）：N 条｜每行「<编码> <上屏符号> <中文释义>」，分隔用 1~5 个空格或 Tab｜文件：…/codes_<语言id>.txt`；
-  - 按钮行：**导入编码表**、**导出编码表**（导入在前）——导出为 `codes_<语言id>.txt`（UTF-8，一行一条 `编码 上屏符号 中文释义`），导入按行解析、合并进当前语言的编码表（同编码覆盖、新编码追加），单文件上限 8 MiB，完成后提示新增条数与总条数；
+  - 按钮行：**导入编码表**、**导出编码表**（导入在前）——导出为 `codes_<语言id>.txt`（UTF-8，一行一条 `编码 上屏符号 中文释义`），导入按行解析、合并进当前语言的编码表（同一编码 + 同一符号覆盖，新编码或同一编码的新符号追加；4.1.8 起同一编码可对应多个上屏符号，重码共存），单文件上限 8 MiB，完成后提示新增条数与总条数；
   - **快捷写入编码**：与造语词库「快捷加造语词」同款的多行输入框（行数 2–8 行随内容自适应），每行写一条 `编码 上屏符号 中文释义`，点下方「添加编码条目」一次写入并提示「已加入 N 条新编码」，写错的无效行会被跳过；
   - 切换语言时输入框自动清空，避免把上一个语言的编码写到当前语言里。
 
@@ -648,12 +646,12 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 
 ### 15.2 发布包的命名与内容
 
-每个版本把 APK 与本 README 一起打成 tar.gz。当前版本的实际文件名是 `zaoyu-v4.1.7.tar.gz`，解压后是平铺的两个文件：
+每个版本把 APK 与本 README 一起打成 tar.gz。当前版本的实际文件名是 `zaoyu-v4.1.8.tar.gz`，解压后是平铺的两个文件：
 
 ```text
-zaoyu-v4.1.7.tar.gz
+zaoyu-v4.1.8.tar.gz
 ├── README.md
-└── 造语输入法-4.1.7.apk
+└── 造语输入法-4.1.8.apk
 ```
 
 3.7 起改用 `zaoyu-v<版本号>.tar.gz` 的平铺结构；更早的版本（≤3.6）用的是中文目录名，例如 `conlang_ime_3.6.tar.gz` 内含 `造语输入法V3.6/README.md` 与 `造语输入法-3.6.apk`。
@@ -674,6 +672,10 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 ## 16. 更新记录
 
 本节自 1.0 起逐版记录（4.1.2 起补入 3.2 之前的版本记录，按时间倒序排列）；各版本的功能演进与踩坑复盘见 [17. 实现细节](#sec-17)。
+
+### 4.1.8（versionCode 51）
+
+- 修复编码表导入重码只留最后一个的问题：编码表此前以编码（小写）为唯一键存放，导入或读取时同一编码的后续行会覆盖前面的行，导入 `㇄㇃ や` 与 `㇄㇃ ゃ` 后只剩 `㇄㇃ ゃ`，保存回文件也只剩一行。现改为以「编码 + 上屏符号」为键，同一编码可以对应多个上屏符号（重码共存）：导入、保存、读取、「查看已有编码」列表与候选栏都会保留全部重码；删除条目也改为按单条删除，不再连带删掉同一编码下的其他符号。
 
 ### 4.1.7（versionCode 50）
 
@@ -1154,7 +1156,7 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 - **语言键盘下拉框的绘制**：`SettingsActivity.buildSettingsView()` 里 `langSpinner` 设 `setBackground(null)` 放进一个 `GradientDrawable` 圆角盒（`Theme.inputBg` 填充 + `Theme.inputStroke` 1dp 描边、12dp 圆角、左右 14dp / 上下 12dp 内边距），盒子右侧放 `TextView("▾")`（16sp、`Theme.textMuted`），盒子点击 `langSpinner.performClick()`；`buildLangAdapter()` 的 `getView / getDropDownView` 用 `Theme.dialogBg` 作项背景、`Theme.textPrimary` 15sp 作文字，编码输入语言在名称后拼「（编码输入）」，末项「＋ 添加语言」用 `Theme.accentText` 高亮；`langSpinner.setPopupBackgroundDrawable(...)` 给下拉列表也套圆角盒。`onItemSelected` 里选中末项时不改 `editingLang`，而是把 selection 复位到当前语言再 `startAddLanguage()`。
 - **语言列表配置模型**：`KeyboardConfig` 新增内部类 `Language{ id, name, inputMode, layout, heightDp, template }` 与 `List<Language> languages`、`int currentIndex`；常量 `ID_CONLANG / ID_CHINESE / ID_ENGLISH`（向后兼容的 JSON / CSV 键）与 `INPUT_CHAR / INPUT_CODE`（`inputMode`）。`toJson()` 写 `languages[]` + `currentLanguageId`，同时按内置三语言回填 `currentLang / conlang / chinese / english / conlangName / *HeightDp` 等旧字段（永不写空，旧版读得到）；`fromJson()` 先看 `languages`，没有就按旧字段组装三语言，当前语言依次取 `currentLanguageId → currentLang → 0`。判定方法：`currentIsComposing() = isPinyin || isWordComposing || isCode`、`currentShowsGloss() = isWordComposing || isCode`、`isCode() = inputMode == INPUT_CODE && !isConlang && !isPinyin`。
 - **添加语言流程**：`ADD_LANGUAGE_LABEL = "＋ 添加语言"`；`startAddLanguage()` 复位下拉选择后 `showTemplateChooser`（`addingLanguage = true`，标题「添加语言 · 选择模板」，按钮来自 `DefaultLayouts.TEMPLATE_TITLES`，多一个「返回设置」）；选模板 → `showInputModeChooser(templateIndex)`（`showThemedDialog` 自绘圆角框：两枚按钮「① 字符输入」「② 编码输入」+ 居中 36dp 圆形 `?` 图标（`GradientDrawable.OVAL`、`Theme.accent` 描边）→ `showInputModeHelp()` 说明两种方案与编码表格式）→ `finishAddLanguage(templateIndex, inputMode)`：解析 `assets/templates/*.csv` 得到模板布局（`loadTemplateLayout`）、`nextLanguageId()` 生成 `L1/L2…`、`uniqueLanguageName()` 重名加 2/3、`languages.add(新 Language)`、`currentIndex = 最后一个`、`store.save`、`setContentView(buildSettingsView())` 并 Toast。
-- **编码输入引擎 `CodeDictEngine`**：每种语言一个实例（`get(ctx, langId)` 静态池，`reload()`），文件 `DataStorage.codeFile(ctx, langId) = dir/codes_<id>.txt`；`Entry{ code, symbol, chinese }`；`parseLine()` 把全角空格换半角、去 BOM，`#` 注释跳过，先读编码（读到空白），再要求 1~5 个空白分隔符读出上屏符号，后面若还有内容同样要求 1~5 个空白分隔符，否则视为无效行；行尾只有空白视作无释义。内部用 `code.toLowerCase()` 做 key，`queryPrefix(prefix)` 完全匹配优先、短码优先、最多 30 条；`addLines(list)` 同码覆盖、新码追加并写盘；`exportText()` 输出 `code + " " + symbol + (" " + chinese)?`。
+- **编码输入引擎 `CodeDictEngine`**：每种语言一个实例（`get(ctx, langId)` 静态池，`reload()`），文件 `DataStorage.codeFile(ctx, langId) = dir/codes_<id>.txt`；`Entry{ code, symbol, chinese }`；`parseLine()` 把全角空格换半角、去 BOM，`#` 注释跳过，先读编码（读到空白），再要求 1~5 个空白分隔符读出上屏符号，后面若还有内容同样要求 1~5 个空白分隔符，否则视为无效行；行尾只有空白视作无释义。内部用 `code.toLowerCase() + "\u0001" + symbol` 做 key（4.1.8 起；此前只用 `code`，重码互相覆盖），`queryPrefix(prefix)` 完全匹配优先、短码优先、最多 30 条；`addLines(list)` 同码同符号覆盖、新码 / 新符号追加并写盘；`exportText()` 输出 `code + " " + symbol + (" " + chinese)?`。
 - **输入链路**：`ConlangImeService.onCharKey` 用 `currentIsComposing()` 决定是否进 composing、用 `currentIsWordComposing()` 决定是否套打词模式 Shift 大小写；编码输入时 `wordCompose = false`，所以只做 `toLowerCase` 后 `appendComposing`。`refreshCandidates()` 三支：打词模式 → `ConlangDictEngine.queryPrefix` + `applyWordCase`；编码输入 → `currentCodeEngine().queryPrefix`，`candidates = entry.symbol`、`candidateChinese = entry.chinese`；中文 → `DictEngine`。`reloadCurrentCodeEngine()` 在 `onStartInputView` 与 `switchLanguage` 时调用；`switchLanguage()` 改成 `currentIndex = (currentIndex + 1) % languages.size()`。`KeyboardView` 的打词键高亮改为 `def.func == WORDMODE && config.currentIsConlang() && config.wordMode`，`statusText()` 由 `currentLanguage()` 决定后缀（中文 → 全拼/小鹤双拼、造语 → `·词`、编码 → `·编码`）。
 - **设置页其它联动**：`editingLanguage()` 取当前编辑语言，`applyLanguageName()` 改当前语言名并 `refreshLangSpinner()`；`languageModeSummary()` 在语言键盘下方显示「编码输入 · 编码表 N 条」或「打词模式」「拼音输入」等状态；`codeRow / codeStatus` 由 `updateCodeSection()` 控制显隐与文案（3.3 起编码表被做成独立「编码表」区块并排到造语词库之前、按输入方案自适应显示，详见 17.11），`startExportCode()` 用 `ACTION_CREATE_DOCUMENT`（`codes_<id>.txt`）导出，`startImportCode()` 用 `ACTION_OPEN_DOCUMENT` 读入（上限 8 MiB）→ `addLines` → Toast 新增/总数；`showHeightDialog()` 改为遍历 `languages` 生成每个语言一条滑杆，回写各自 `heightDp`；`resetCurrentLayout()` 对新增语言按 `template` 重新解析模板布局、对内置三语言恢复默认；`ConfigCsv` 的 `SETTING` 解析新增 `languageOrder / currentLanguageId` 与 `lang.<id>.name|mode|heightDp|template` 四类键。
 - **术语统一落地**：`funcDisplayName` 改为「打词模式开关 / 符号大全（打开字符表）/ 返回上一页（关闭数字与符号页）/ 快捷符号列（数字与符号页）」；`buildWordModeSection` 标题「打词模式与中文释义」、开关「造语 · 打词模式」；`buildDictSection` 标题「造语词库」、按钮「导入造语词库 / 管理造语词条 / 快捷加造语词… / 添加造语词条」；说明文案里的词库行格式统一为 `<造语词> … <中文释义>`；设置页下拉标题改为「语言键盘」、名称框改为「当前语言名称」。
@@ -1163,7 +1165,7 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 
 - **区块容器化**：`buildWordModeSection / buildDictSection / buildCodeSection` 都先把内容装进各自的竖向 `LinearLayout`（`wordModeSection / dictSection / codeSection`），再 add 到主页；`buildCodeSection` 新建「编码表」区块（标题 + 状态行 `codeStatus` + 按钮行 `codeRow`（导入编码表 / 导出编码表）+ 多行 `codeQuickEdit` +「添加编码条目」按钮），调用位置放在 `buildWordModeSection` 之前，于是编码输入时它天然出现在造语词库之前。
 - **显示规则集中在 `updateCodeSection()`**（3.2 就有、3.3 扩展）：按 `editingLanguage()` 算 `isCode / isConlang` → `codeSection` 仅编码输入显示；`wordModeSection` 造语与编码输入显示（并把标题 `wordModeTitle` 在「打词模式与中文释义」与「中文释义样式」间切换，`wmSwitchView` 只在造语时显示）；`dictSection` 仅造语显示；再刷新编码表状态行，并在语言 id 变化时清空 `codeQuickEdit`。`buildSettingsView()` 末尾、`onEditingLanguageChanged()`、`onResume()`、导入编码表与添加编码条目后都会调它。
-- **快捷写入编码**：`codeQuickEdit` 用 `themedEditText`，`TextWatcher` 里按换行数把 `minLines / maxLines` 调到 2–8；「添加编码条目」把文本按 `\r?\n` 拆行交给 `CodeDictEngine.addLines()`（内部逐行 `parseLine`，无效行直接跳过；同编码覆盖），返回新增条数并用 Toast 提示，随后 `updateCodeSection()` 刷新状态行并清空输入框。
+- **快捷写入编码**：`codeQuickEdit` 用 `themedEditText`，`TextWatcher` 里按换行数把 `minLines / maxLines` 调到 2–8；「添加编码条目」把文本按 `\r?\n` 拆行交给 `CodeDictEngine.addLines()`（内部逐行 `parseLine`，无效行直接跳过；同编码同符号覆盖，重码共存），返回新增条数并用 Toast 提示，随后 `updateCodeSection()` 刷新状态行并清空输入框。
 - **问号键**：`showThemedDialog` 新增带 `leading` 视图的 7 参重载——按钮行（`dialogButtonRow`，右对齐）先放 `leading`，再放一个 `weight=1` 的 `View` 占位把按钮推到右侧，于是问号键与「取消」同行且靠左下角。问号键本身改为 `Theme.textMuted` 文字 + `Theme.switchOff` 1.5dp 描边（灰），去掉 `helpLabel`；`showInputModeChooser` 改调 7 参版本；`showInputModeHelp` 文案同步为「字体下方、造语词库之前的编码表区」。
 - **按钮顺序**：配置导入导出按钮行改为先「导入配置（CSV）」后「导出配置（CSV）」。
 
@@ -1261,6 +1263,12 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 - **键盘侧 Shift 三态**：`KeyboardView.handleUp` 里长按变体条松手选变体、长按上滑到 Shift 气泡这两条路径原先把 `onCharKey` 的第四个参数写死为 `1`，锁定 Shift（`shiftState == 2`）时无法进入全大写；现分别改为读取方法开头的 `shiftState` 缓存与现场 `iget` 的 `shiftState`。普通按键路径本来传的就是真实 `this.shiftState`。
 - **设置键跳转**：`CandUI.openSettings` 重写为三层——① `Intent.setClass(context, SettingsActivity.class)` + `NEW_TASK(0x10000000) | CLEAR_TASK(0x04000000) | SINGLE_TOP(0x20000000)`；② 抛 `Throwable` 时用 `getPackageManager().getLaunchIntentForPackage(packageName)` 走桌面入口（补 `NEW_TASK`）；③ 仍失败用 Toast 显示「无法打开设置页: <异常信息>」。原实现只有第一层且 `catch (Throwable) {}` 全吞，在限制「后台弹出界面」的 ROM 或系统拦截后台启动 Activity 时表现为「点了设置键没反应」；现在至少给出原因提示，方便用户到应用权限里放行。
 - **版本号与签名**：`apktool.yml` 的 `versionName` 4.1.6 → 4.1.7、`versionCode` 49 → 50；APK 沿用 AOSP testkey，v2 + v3 签名方案，证书指纹与 4.1.6 一致，可直接覆盖安装。
+
+### 17.23 4.1.8 的实现：编码表重码共存
+
+- **根因**：`CodeDictEngine.entries` 是 `LinkedHashMap<String, Entry>`，`addLines()` 与 `reload()` 都用 `code.toLowerCase(Locale.ROOT)` 做 key 执行 `put`，同一编码的第二行直接覆盖第一行；`save()` 再把 Map 的值写回 `codes_<id>.txt`，于是导入 `㇄㇃ や` / `㇄㇃ ゃ` 后只剩后者，文件里也只剩一行。`removeCode(String)` 按编码删除，也会一次删掉该编码下的全部内容。
+- **改法**：新增 `keyOfCode(String) = code.toLowerCase() + "\u0001"` 与 `keyOf(Entry) = keyOfCode(code) + symbol`，`addLines()`、`reload()` 改用 `keyOf(entry)` 作为 Map 键；`queryPrefix()` 的排序比较器把「完全匹配」判定从 `key.equals(q)` 改为 `key.startsWith(keyOfCode(q))`；`removeCode(String)` 保留，另新增 `removeEntry(Entry)` 按单条删除，`EntryLists$2` 的删除回调改调 `removeEntry(entry)`。`㇄㇃` 下两枚符号各占一个键，前缀查询会把两条都返回，`CodeWords.fill` 按符号去重后一并进入候选栏。
+- **版本号与签名**：`apktool.yml` 的 `versionName` 4.1.7 → 4.1.8、`versionCode` 50 → 51；APK 仍用 AOSP testkey，v2 + v3，证书指纹不变，可直接覆盖安装。
 
 <a id="sec-18"></a>
 
