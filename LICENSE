@@ -2,9 +2,9 @@
 Zhaoyu IME License
 
 SPDX-License-Identifier: LicenseRef-ZhaoyuIME-1.0
-版本：2.0　发布日期：2027-01-02　权利人：Mhiro-try
+版本：2.1　发布日期：2027-01-02　权利人：Mhiro-try
 
-提要　对下列「本项目」，你可以做任何事：使用、复制、修改、翻译、反编译、重打包、重签名、改名、收费、商用、闭源、再分发，均无须征得同意、无须付费、无须公开成果。唯一例外是第 6 条：分发时必须保留权利人署名与「原版免费」声明。违反第 6 条者，本授权对其全文失效，前述各项自由随之作废。
+提要　对下列「本项目」，你可以做任何事：使用、复制、修改、翻译、反编译、重打包、重签名、改名、收费、商用、闭源、再分发，均无须征得同意、无须付费、无须公开成果。唯一例外是第 6 条：每一次传播的每一个载体上，均须完整、独立、显要地保留权利人署名与「原版免费」声明。其位置、字号、对比度与可核验标准由 6.1 至 6.3 逐项限定；混入制作名单、缩小、折叠、置于末尾或脚注，均属违反。违反第 6 条者，本授权对其全文失效，前述各项自由随之作废。
 
 ================================================================================
 一、中文正式文本
@@ -29,14 +29,21 @@ SPDX-License-Identifier: LicenseRef-ZhaoyuIME-1.0
 第 5 条　其他权利
 5.1 权利人就本项目相关专利授予同等范围的实施许可，并承诺不就此主张权利或寻求禁令。
 5.2 可自由更改项目名称、图标与界面，但不得以此替代或规避第 6 条。
-5.3 本项目按现状提供，不附任何担保；权利人对任何使用后果不承担责任，第 6.2 条所定侵权责任除外。
+5.3 本项目按现状提供，不附任何担保；权利人对任何使用后果不承担责任，第 6.4 条所定侵权责任除外。
 
 第 6 条　保留声明（唯一例外）
-6.1 分发或商业提供本项目或衍生作品时，须在分发物、随附文档或分发页面的显要位置同时保留：
+6.1 传播义务：任何传播行为，包括分发、再分发、转售、上架、发布、分享、镜像、打包、演示与推广，在其每一环节的每一载体上（含安装包及其界面、发布包、随附文档、项目页、下载页、应用商店或网盘页面、分享文案与二维码说明），均须保留下列两项，不得遗漏任一载体：
 　（一）权利人署名：Mhiro-try；
 　（二）声明：原版造语输入法为免费提供（以其他语言表述须同等含义）。
-6.2 未履行前款义务，或删除、篡改、隐匿、淡化该署名或声明的，本授权对该受让人全文自动终止并失效，第 1 条至第 5 条不再提供任何授权或庇护；相关行为构成侵权，权利人有权主张停止侵害、消除影响、赔偿损失及其他全部救济。
-6.3 豁免本条须由权利人另行书面作出；一人的违约不影响其他守约者的授权。
+　　二者须以原文完整、连续出现，不得拆分、缩写、改写、翻译变义或并入其他句子。
+6.2 显著标准：前款两项须同时满足下列全部条件：
+　（一）各自独立成行或独立成段，不与制作名单、致谢列表、第三方名称、免责声明或其他信息混排，不得置于任何列表的中部、末位或脚注；
+　（二）位于该载体相关页面或文档的首屏区域（文档指正文起始处，安装包指关于页或说明页首部），无须点击展开、无须滚动至末尾、无须检索源代码或借助专门工具即可直接看到；
+　（三）字号不小于同页正文，文字与背景对比度不低于 4.5:1，不得缩小、变浅、折叠、隐藏、延迟加载，或仅在弹窗关闭、页面跳转后消失；
+　（四）两项相邻并列，署名在前、声明在后，不得分置于不同页面或不同层级的界面。
+6.3 视为违反：不符合 6.1 或 6.2 者均属未履行义务，包括将署名置于名单中段、将声明置于文档末尾或脚注、仅在其中部分载体标注、在收费或转售页面未予展示、以「详见 LICENSE」代替直接展示、将两项拆分到不同页面等。
+6.4 违反后果：未履行 6.1 至 6.3 者，本授权对该受让人全文自动终止并失效，第 1 条至第 5 条不再提供任何授权或庇护；相关行为构成侵权，权利人有权主张停止侵害、消除影响、赔偿损失及其他全部救济。
+6.5 豁免与隔离：豁免本条须由权利人另行书面作出；一人的违约不影响其他守约者的授权。
 
 第 7 条　附则
 7.1 本授权自发布之日起生效，并追溯适用于全部历史版本；在受让人守约的前提下不可撤销。
@@ -49,9 +56,9 @@ SPDX-License-Identifier: LicenseRef-ZhaoyuIME-1.0
 ZHAOYU IME LICENSE
 
 SPDX-License-Identifier: LicenseRef-ZhaoyuIME-1.0
-Version 2.0　Published 2027-01-02　Rights Holder: Mhiro-try
+Version 2.1　Published 2027-01-02　Rights Holder: Mhiro-try
 
-Summary　You may do anything with the Project below: use, copy, modify, translate, decompile, repackage, re-sign, rename, charge for, commercialize, keep closed-source, and redistribute it — no permission, no payment, no disclosure required. The sole exception is Article 6: any distribution must preserve the Rights Holder's attribution and the notice that the original is free of charge. Breach of Article 6 voids this License in its entirety for the breaching party, and the freedoms above cease to apply.
+Summary　You may do anything with the Project below: use, copy, modify, translate, decompile, repackage, re-sign, rename, charge for, commercialize, keep closed-source, and redistribute it — no permission, no payment, no disclosure required. The sole exception is Article 6: in every step of dissemination and on every carrier, the Rights Holder's attribution and the notice that the original is free of charge must be preserved in full, on their own, and prominently. Placement, type size, contrast, and verifiable criteria are specified in Articles 6.1–6.3; mixing them into credit lists, shrinking them, folding them away, or placing them at the end or in footnotes is a breach. Breach of Article 6 voids this License in its entirety for the breaching party, and the freedoms above cease to apply.
 
 Article 1　Scope
 1.1 "Project" means all content in the GitHub repository Mhiro-try/ConlangIME and all historical releases thereof, including APKs, archives, documentation, assets, data, and this License.
@@ -72,14 +79,21 @@ Article 4　Commercial Use
 Article 5　Other Rights
 5.1 The Rights Holder grants an equivalent patent license for the Project and covenants not to assert such rights or seek injunctions.
 5.2 The project name, icon, and interface may be changed freely, provided this does not substitute for or circumvent Article 6.
-5.3 The Project is provided as is, without warranty of any kind; the Rights Holder is not liable for any consequence of its use, except liability under Article 6.2.
+5.3 The Project is provided as is, without warranty of any kind; the Rights Holder is not liable for any consequence of its use, except liability under Article 6.4.
 
 Article 6　Reserved Notices (Sole Exception)
-6.1 Any distribution or commercial offering of the Project or a derivative work shall preserve, prominently, in the distributed item, its accompanying documentation, or its distribution page:
+6.1 Obligation across dissemination: every act of dissemination — including distribution, redistribution, resale, listing, publication, sharing, mirroring, packaging, demonstration, and promotion — shall, at each step and on each carrier thereof (including the installation package and its interfaces, release archives, accompanying documentation, project pages, download pages, app-store or cloud-drive pages, sharing text, and QR-code descriptions), preserve without omission all of the following:
 　(a) the attribution: Mhiro-try;
 　(b) the notice: the original Zhaoyu IME is provided free of charge (equivalent meaning required in other languages).
-6.2 Failure to comply, or deletion, alteration, concealment, or diminution of the attribution or notice, terminates this License automatically and in its entirety as to that recipient; Articles 1 through 5 cease to provide any grant or protection. The act constitutes infringement, and the Rights Holder may pursue cessation, elimination of adverse effects, damages, and all other remedies.
-6.3 Waiver of this Article requires a separate written instrument from the Rights Holder; one recipient's breach does not affect compliant recipients.
+　Both must appear verbatim and continuously, and must not be split, abbreviated, paraphrased, altered in meaning, or merged into other sentences.
+6.2 Prominence standard: both items must satisfy all of the following:
+　(i) each stands on its own line or in its own paragraph, not intermingled with credit lists, acknowledgment lists, third-party names, disclaimers, or other information, and not placed in the middle or at the end of any list or in a footnote;
+　(ii) each appears in the first screen of the relevant page or document (for documents, at the beginning of the body; for an installation package, at the head of the about or description page), directly visible without tapping to expand, scrolling to the end, searching source code, or using specialized tools;
+　(iii) the type size is no smaller than body text, the contrast ratio is at least 4.5:1, and the items are not shrunk, lightened, collapsed, hidden, lazily loaded, or made to disappear upon closing a dialog or leaving a page;
+　(iv) the two items appear adjacently, attribution first and notice second, and are not placed on different pages or at different interface levels.
+6.3 Deemed breach: any failure to satisfy Article 6.1 or 6.2 constitutes non-performance, including placing the attribution in the middle of a list, placing the notice at the end of a document or in a footnote, marking only some of the carriers, omitting display on a charging or resale page, substituting "see LICENSE" for direct display, or splitting the two items across different pages.
+6.4 Effect of breach: failure to comply with Articles 6.1 through 6.3 terminates this License automatically and in its entirety as to that recipient; Articles 1 through 5 cease to provide any grant or protection. The act constitutes infringement, and the Rights Holder may pursue cessation, elimination of adverse effects, damages, and all other remedies.
+6.5 Waiver and severability: waiver of this Article requires a separate written instrument from the Rights Holder; one recipient's breach does not affect compliant recipients.
 
 Article 7　Miscellaneous
 7.1 This License takes effect upon publication, applies retroactively to all historical versions, and is irrevocable as to compliant recipients.
