@@ -1,0 +1,86 @@
+造语输入法 授权声明
+Zhaoyu IME License
+
+SPDX-License-Identifier: LicenseRef-ZhaoyuIME-1.0
+版本：2.0　发布日期：2027-01-02　权利人：Mhiro-try
+
+提要　对下列「本项目」，你可以做任何事：使用、复制、修改、翻译、反编译、重打包、重签名、改名、收费、商用、闭源、再分发，均无须征得同意、无须付费、无须公开成果。唯一例外是第 6 条：分发时必须保留权利人署名与「原版免费」声明。违反第 6 条者，本授权对其全文失效，前述各项自由随之作废。
+
+================================================================================
+一、中文正式文本
+================================================================================
+
+第 1 条　范围
+1.1 本项目指 GitHub 仓库 Mhiro-try/ConlangIME 的全部内容及各历史发布物，含 APK、发布包、文档、资源、数据与本授权文件。
+1.2 第三方成分不在授权之内：Android 与 AOSP 平台组件及公开测试密钥、小鹤双拼键位方案（何海峰 / 散步的鹤）、第三方字体、商标、素材及用户数据，各依其自身权利办理。
+
+第 2 条　授予
+2.1 权利人保留著作权与署名权，并在此之外向任何人授予全球、永久、免费、非排他、可再许可、可转让的许可，覆盖全部著作权与邻接权及一切利用方式，包括商业利用。
+2.2 除第 6 条外，本许可不附任何条件，包括但不限于相同方式共享、公开衍生成果、署名之外的声明、分成或用途限制。
+
+第 3 条　逆向工程
+3.1 明示授权反编译、反汇编、解包、调试、修改字节码与资源、重打包、重签名、变更版本号，以及移除或绕过签名校验、完整性校验与其他技术保护措施。
+3.2 在适用法律允许的范围内，权利人不援引任何反规避规定就此主张权利。
+
+第 4 条　商业使用
+4.1 可自由收费与定价，无须向权利人支付任何费用。
+4.2 衍生作品可采用任何许可条款，包括闭源。
+
+第 5 条　其他权利
+5.1 权利人就本项目相关专利授予同等范围的实施许可，并承诺不就此主张权利或寻求禁令。
+5.2 可自由更改项目名称、图标与界面，但不得以此替代或规避第 6 条。
+5.3 本项目按现状提供，不附任何担保；权利人对任何使用后果不承担责任，第 6.2 条所定侵权责任除外。
+
+第 6 条　保留声明（唯一例外）
+6.1 分发或商业提供本项目或衍生作品时，须在分发物、随附文档或分发页面的显要位置同时保留：
+　（一）权利人署名：Mhiro-try；
+　（二）声明：原版造语输入法为免费提供（以其他语言表述须同等含义）。
+6.2 未履行前款义务，或删除、篡改、隐匿、淡化该署名或声明的，本授权对该受让人全文自动终止并失效，第 1 条至第 5 条不再提供任何授权或庇护；相关行为构成侵权，权利人有权主张停止侵害、消除影响、赔偿损失及其他全部救济。
+6.3 豁免本条须由权利人另行书面作出；一人的违约不影响其他守约者的授权。
+
+第 7 条　附则
+7.1 本授权自发布之日起生效，并追溯适用于全部历史版本；在受让人守约的前提下不可撤销。
+7.2 本文件以中英两种文本发布，具有同等效力，歧义时以中文为准；本文件为完整约定。
+
+================================================================================
+二、English Formal Text
+================================================================================
+
+ZHAOYU IME LICENSE
+
+SPDX-License-Identifier: LicenseRef-ZhaoyuIME-1.0
+Version 2.0　Published 2027-01-02　Rights Holder: Mhiro-try
+
+Summary　You may do anything with the Project below: use, copy, modify, translate, decompile, repackage, re-sign, rename, charge for, commercialize, keep closed-source, and redistribute it — no permission, no payment, no disclosure required. The sole exception is Article 6: any distribution must preserve the Rights Holder's attribution and the notice that the original is free of charge. Breach of Article 6 voids this License in its entirety for the breaching party, and the freedoms above cease to apply.
+
+Article 1　Scope
+1.1 "Project" means all content in the GitHub repository Mhiro-try/ConlangIME and all historical releases thereof, including APKs, archives, documentation, assets, data, and this License.
+1.2 Third-party components are excluded: Android/AOSP platform components and the public test key, the Xiaohe Shuangpin layout scheme (He Haifeng / Sanbu de He), third-party fonts, trademarks, assets, and user data, each governed by its own rights.
+
+Article 2　Grant
+2.1 The Rights Holder retains copyright and the right of attribution, and grants to everyone a worldwide, perpetual, royalty-free, non-exclusive, sublicensable, transferable license under all copyright and neighboring rights and every form of exploitation, including commercial exploitation.
+2.2 Subject only to Article 6, the license carries no conditions, including share-alike, disclosure of derivatives, notices beyond attribution, royalties, or fields-of-use restrictions.
+
+Article 3　Reverse Engineering
+3.1 Decompilation, disassembly, unpacking, debugging, bytecode and resource modification, repackaging, re-signing, version changes, and the removal or bypassing of signature checks, integrity checks, and other technological protection measures are expressly authorized.
+3.2 To the extent permitted by law, the Rights Holder will not invoke any anti-circumvention provisions in respect thereof.
+
+Article 4　Commercial Use
+4.1 You may charge and set prices freely; no payment to the Rights Holder is due.
+4.2 Derivative works may adopt any license terms, including closed-source terms.
+
+Article 5　Other Rights
+5.1 The Rights Holder grants an equivalent patent license for the Project and covenants not to assert such rights or seek injunctions.
+5.2 The project name, icon, and interface may be changed freely, provided this does not substitute for or circumvent Article 6.
+5.3 The Project is provided as is, without warranty of any kind; the Rights Holder is not liable for any consequence of its use, except liability under Article 6.2.
+
+Article 6　Reserved Notices (Sole Exception)
+6.1 Any distribution or commercial offering of the Project or a derivative work shall preserve, prominently, in the distributed item, its accompanying documentation, or its distribution page:
+　(a) the attribution: Mhiro-try;
+　(b) the notice: the original Zhaoyu IME is provided free of charge (equivalent meaning required in other languages).
+6.2 Failure to comply, or deletion, alteration, concealment, or diminution of the attribution or notice, terminates this License automatically and in its entirety as to that recipient; Articles 1 through 5 cease to provide any grant or protection. The act constitutes infringement, and the Rights Holder may pursue cessation, elimination of adverse effects, damages, and all other remedies.
+6.3 Waiver of this Article requires a separate written instrument from the Rights Holder; one recipient's breach does not affect compliant recipients.
+
+Article 7　Miscellaneous
+7.1 This License takes effect upon publication, applies retroactively to all historical versions, and is irrevocable as to compliant recipients.
+7.2 It is issued in Chinese and English texts of equal effect; in case of divergence, the Chinese text prevails. This document is the entire agreement.
