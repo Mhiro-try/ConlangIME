@@ -4,7 +4,7 @@
 
 > 안드로이드용 독립 조어 입력기 · 기본 키보드 3종 + 무제한 언어 추가 · 완전 로컬 사전 · 오프라인 사용
 
-현재 버전: **4.1.8 (versionCode 51)**
+현재 버전: **4.1.9 (versionCode 52)**
 
 ## 목차
 
@@ -25,7 +25,7 @@
 
 ## 0. 빠른 시작
 
-1. **설치**: 배포 패키지 `zaoyu-v4.1.8.tar.gz`를 내려받아 압축을 풀고 `造语输入法-4.1.8.apk`를 설치합니다(Android 7.0 이상 필요, 첫 설치는 '출처를 알 수 없는 앱' 설치 허용 필요).
+1. **설치**: 배포 패키지 `zaoyu-v4.1.9.tar.gz`를 내려받아 압축을 풀고 `造语输入法-4.1.9.apk`를 설치합니다(Android 7.0 이상 필요, 첫 설치는 '출처를 알 수 없는 앱' 설치 허용 필요).
 2. **사용 설정**: 설정 → 언어 및 입력 → 조어 입력기 → **이 입력기 사용**을 켭니다.
 3. **기본 키보드로 지정**: 설정 → 언어 및 입력 → 기본 키보드 → **조어 입력기**를 선택합니다. 아무 입력란에서나 키보드의 **언어** 키를 눌러도 전환되며, 길게 누르면 시스템 입력기 선택기가 열립니다.
 4. **설정 화면 열기**: 설정 → 언어 및 입력 → 조어 입력기 → 설정, 또는 홈 화면의 앱 아이콘을 누릅니다. 4.0부터는 입력 중인 글자가 없을 때 후보 바 오른쪽 끝의 둥근 **설정 버튼**으로도 바로 열 수 있습니다. 설정 화면 아래에는 **언어 / 숫자 / 기타 / 초기화** 4개 화면을 오가는 떠 있는 내비게이션 막대가 있습니다.
@@ -53,10 +53,10 @@
 |---|---|
 | 앱 이름 | 造语输入法(조어 입력기 / Conlang IME) |
 | 패키지 | `com.conlang.ime` |
-| 버전 | 4.1.8 (versionCode 51) |
+| 버전 | 4.1.9 (versionCode 52) |
 | 시스템 요구 | Android 7.0 이상(minSdk 24, targetSdk 34) |
 | 구조 | 순수 Java, 네이티브 라이브러리 없음, arm / x86 모두 지원 |
-| APK 크기 | 약 5.15 MiB(5,396,156 바이트) |
+| APK 크기 | 약 5.15 MiB(5,404,348 바이트) |
 | 내장 사전 | `assets/dict.txt`, 약 11 MiB, 525,103줄 |
 | 권한 | 외부 저장소 읽기/쓰기, `MANAGE_EXTERNAL_STORAGE`(외부 폴더 모드에서만), `INTERNET`(업데이트 확인/다운로드만), `REQUEST_INSTALL_PACKAGES`(받은 업데이트 설치) |
 | 데이터 폴더 | 앱 전용 폴더 또는 외부 `ConlangKey` 폴더 |
@@ -205,9 +205,9 @@ hm    们
 - GitHub 저장소: <https://github.com/Mhiro-try/ConlangIME>
 - 릴리스 목록: <https://github.com/Mhiro-try/ConlangIME/releases>
 - 최신 버전(앱 내 업데이트용): <https://github.com/Mhiro-try/ConlangIME/releases/latest/download/zaoyu-ime-latest.apk>
-- 현재 릴리스: <https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.1.8>
-- 배포 패키지: 저장소 최상위의 `zaoyu-v4.1.8.tar.gz`(이 README와 `造语输入法-4.1.8.apk` 포함)
-- 버전별 APK: v4.1.8 릴리스의 `zaoyu-ime-4.1.8.apk`, 고정 다운로드 이름은 같은 파일의 `zaoyu-ime-latest.apk`
+- 현재 릴리스: <https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.1.9>
+- 배포 패키지: 저장소 최상위의 `zaoyu-v4.1.9.tar.gz`(이 README와 `造语输入法-4.1.9.apk` 포함)
+- 버전별 APK: v4.1.9 릴리스의 `zaoyu-ime-4.1.9.apk`, 고정 다운로드 이름은 같은 파일의 `zaoyu-ime-latest.apk`
 
 4.1.6 이하 4.1.x에서 업데이트: 같은 AOSP testkey로 서명하므로 기존 앱 위에 바로 설치되며 설정과 사전이 그대로 남습니다.
 
@@ -216,7 +216,7 @@ hm    们
 ## 10. 버전과 빌드
 
 - 패키지: `com.conlang.ime`
-- 현재 버전: 4.1.8 (versionCode 51)
+- 현재 버전: 4.1.9 (versionCode 52)
 - minSdk 24 / targetSdk 34
 - 서명: AOSP testkey(공개 테스트 키), APK Signature Scheme v2 + v3
 - 공개된 4.1.6 APK를 apktool로 풀어 smali를 수정한 뒤 zipalign하고 원래 testkey로 다시 서명해 빌드했습니다
@@ -227,7 +227,7 @@ hm    们
 
 ## 11. 전체 문서
 
-이 페이지는 한국어 요약판입니다. 구조, 생명 주기, 키 모델, 코드 입력 규칙, 同文 내보내기, 저장소, 호환성, 1.0부터 4.1.8까지의 전체 업데이트 기록(§16), 개발자용 구현 메모(§17)는 간체 중국어 README에 정리되어 있습니다.
+이 페이지는 한국어 요약판입니다. 구조, 생명 주기, 키 모델, 코드 입력 규칙, 同文 내보내기, 저장소, 호환성, 1.0부터 4.1.9까지의 전체 업데이트 기록(§16), 개발자용 구현 메모(§17)는 간체 중국어 README에 정리되어 있습니다.
 
 - [중국어 전체 README(업데이트 기록과 구현 메모)](README.md)
 - [업데이트 기록(Changelog)](README.md#sec-16)
