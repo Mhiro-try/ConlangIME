@@ -2,9 +2,9 @@
 Zhaoyu IME License
 
 SPDX-License-Identifier: LicenseRef-ZhaoyuIME-1.0
-版本：2.1　发布日期：2027-01-02　权利人：Mhiro-try
+版本：2.2　发布日期：2027-01-02　权利人：Mhiro-try
 
-提要　对下列「本项目」，你可以做任何事：使用、复制、修改、翻译、反编译、重打包、重签名、改名、收费、商用、闭源、再分发，均无须征得同意、无须付费、无须公开成果。唯一例外是第 6 条：每一次传播的每一个载体上，均须完整、独立、显要地保留权利人署名与「原版免费」声明。其位置、字号、对比度与可核验标准由 6.1 至 6.3 逐项限定；混入制作名单、缩小、折叠、置于末尾或脚注，均属违反。违反第 6 条者，本授权对其全文失效，前述各项自由随之作废。
+提要　对下列「本项目」，你可以做任何事：使用、复制、修改、翻译、反编译、重打包、重签名、改名、借鉴、收费、商用、闭源、再分发，均无须征得同意、无须付费、无须公开成果。唯一例外是第 6 条：每一次传播的每一个载体上，均须完整、独立、显要地保留权利人署名与「原版免费」声明。其位置、字号、对比度与可核验标准由 6.1 至 6.3 逐项限定；混入制作名单、缩小、折叠、置于末尾或脚注，均属违反。违反第 6 条者，本授权对其全文失效，前述各项自由随之作废。
 
 ================================================================================
 一、中文正式文本
@@ -15,7 +15,7 @@ SPDX-License-Identifier: LicenseRef-ZhaoyuIME-1.0
 1.2 第三方成分不在授权之内：Android 与 AOSP 平台组件及公开测试密钥、小鹤双拼键位方案（何海峰 / 散步的鹤）、第三方字体、商标、素材及用户数据，各依其自身权利办理。
 
 第 2 条　授予
-2.1 权利人保留著作权与署名权，并在此之外向任何人授予全球、永久、免费、非排他、可再许可、可转让的许可，覆盖全部著作权与邻接权及一切利用方式，包括商业利用。
+2.1 权利人保留著作权与署名权，并在此之外向任何人授予全球、永久、免费、非排他、可再许可、可转让的许可，覆盖全部著作权与邻接权及一切利用方式，包括借鉴、参考本项目的思路、设计与表达并用于自有作品，以及商业利用。
 2.2 除第 6 条外，本许可不附任何条件，包括但不限于相同方式共享、公开衍生成果、署名之外的声明、分成或用途限制。
 
 第 3 条　逆向工程
@@ -56,16 +56,16 @@ SPDX-License-Identifier: LicenseRef-ZhaoyuIME-1.0
 ZHAOYU IME LICENSE
 
 SPDX-License-Identifier: LicenseRef-ZhaoyuIME-1.0
-Version 2.1　Published 2027-01-02　Rights Holder: Mhiro-try
+Version 2.2　Published 2027-01-02　Rights Holder: Mhiro-try
 
-Summary　You may do anything with the Project below: use, copy, modify, translate, decompile, repackage, re-sign, rename, charge for, commercialize, keep closed-source, and redistribute it — no permission, no payment, no disclosure required. The sole exception is Article 6: in every step of dissemination and on every carrier, the Rights Holder's attribution and the notice that the original is free of charge must be preserved in full, on their own, and prominently. Placement, type size, contrast, and verifiable criteria are specified in Articles 6.1–6.3; mixing them into credit lists, shrinking them, folding them away, or placing them at the end or in footnotes is a breach. Breach of Article 6 voids this License in its entirety for the breaching party, and the freedoms above cease to apply.
+Summary　You may do anything with the Project below: use, copy, modify, translate, decompile, repackage, re-sign, rename, borrow from, charge for, commercialize, keep closed-source, and redistribute it — no permission, no payment, no disclosure required. The sole exception is Article 6: in every step of dissemination and on every carrier, the Rights Holder's attribution and the notice that the original is free of charge must be preserved in full, on their own, and prominently. Placement, type size, contrast, and verifiable criteria are specified in Articles 6.1–6.3; mixing them into credit lists, shrinking them, folding them away, or placing them at the end or in footnotes is a breach. Breach of Article 6 voids this License in its entirety for the breaching party, and the freedoms above cease to apply.
 
 Article 1　Scope
 1.1 "Project" means all content in the GitHub repository Mhiro-try/ConlangIME and all historical releases thereof, including APKs, archives, documentation, assets, data, and this License.
 1.2 Third-party components are excluded: Android/AOSP platform components and the public test key, the Xiaohe Shuangpin layout scheme (He Haifeng / Sanbu de He), third-party fonts, trademarks, assets, and user data, each governed by its own rights.
 
 Article 2　Grant
-2.1 The Rights Holder retains copyright and the right of attribution, and grants to everyone a worldwide, perpetual, royalty-free, non-exclusive, sublicensable, transferable license under all copyright and neighboring rights and every form of exploitation, including commercial exploitation.
+2.1 The Rights Holder retains copyright and the right of attribution, and grants to everyone a worldwide, perpetual, royalty-free, non-exclusive, sublicensable, transferable license under all copyright and neighboring rights and every form of exploitation, including drawing on or referencing the ideas, designs, and expressions of the Project for one's own works, and commercial exploitation.
 2.2 Subject only to Article 6, the license carries no conditions, including share-alike, disclosure of derivatives, notices beyond attribution, royalties, or fields-of-use restrictions.
 
 Article 3　Reverse Engineering
