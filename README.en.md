@@ -4,7 +4,7 @@
 
 > Standalone Android IME for conlangs · three built-in keyboards + unlimited custom languages · fully local dictionaries · works offline
 
-Current version: **4.1.8 (versionCode 51)**
+Current version: **4.1.9 (versionCode 52)**
 
 ## Contents
 
@@ -25,7 +25,7 @@ Current version: **4.1.8 (versionCode 51)**
 
 ## 0. Quick start
 
-1. **Install**: download the release package `zaoyu-v4.1.8.tar.gz`, unzip it and install `造语输入法-4.1.8.apk` (Android 7.0 or later is required; allow "install unknown apps" the first time).
+1. **Install**: download the release package `zaoyu-v4.1.9.tar.gz`, unzip it and install `造语输入法-4.1.9.apk` (Android 7.0 or later is required; allow "install unknown apps" the first time).
 2. **Enable**: Settings → Languages & input → Conlang IME → turn on **Enable**.
 3. **Set as default**: Settings → Languages & input → Default keyboard → **Conlang IME**. You can also tap the **Language** key on the keyboard in any text field; long-press it to open the system input method picker.
 4. **Open settings**: Settings → Languages & input → Conlang IME → Settings, or tap the app icon on the home screen. Since 4.0 you can also tap the round **settings button** at the far right of the candidate bar when there is no composing text. The bottom of the settings screen is a floating navigation island with four tabs: **Language / Numbers / Other / Reset**.
@@ -53,10 +53,10 @@ Conlang IME is an Android input method built for conlangs / constructed language
 |---|---|
 | App name | 造语输入法 (Conlang IME) |
 | Package | `com.conlang.ime` |
-| Version | 4.1.8 (versionCode 51) |
+| Version | 4.1.9 (versionCode 52) |
 | System requirements | Android 7.0+ (minSdk 24, targetSdk 34) |
 | Architecture | Pure Java, no native libraries, works on arm / x86 alike |
-| APK size | about 5.15 MiB (5,396,156 bytes) |
+| APK size | about 5.15 MiB (5,404,348 bytes) |
 | Built-in dictionary | `assets/dict.txt`, about 11 MiB, 525,103 lines |
 | Permissions | external storage read/write, `MANAGE_EXTERNAL_STORAGE` (external directory mode only), `INTERNET` (update check / download only), `REQUEST_INSTALL_PACKAGES` (installing downloaded updates) |
 | Data directory | app-private directory, or the external `ConlangKey` directory |
@@ -205,9 +205,9 @@ Also available:
 - GitHub repository: <https://github.com/Mhiro-try/ConlangIME>
 - Releases: <https://github.com/Mhiro-try/ConlangIME/releases>
 - Latest version (for the in-app updater): <https://github.com/Mhiro-try/ConlangIME/releases/latest/download/zaoyu-ime-latest.apk>
-- Current release page: <https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.1.8>
-- Release package: `zaoyu-v4.1.8.tar.gz` at the repository root (contains this README and `造语输入法-4.1.8.apk`)
-- Versioned APK: `zaoyu-ime-4.1.8.apk` in the v4.1.8 release; `zaoyu-ime-latest.apk` is the same file under the stable download name
+- Current release page: <https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.1.9>
+- Release package: `zaoyu-v4.1.9.tar.gz` at the repository root (contains this README and `造语输入法-4.1.9.apk`)
+- Versioned APK: `zaoyu-ime-4.1.9.apk` in the v4.1.9 release; `zaoyu-ime-latest.apk` is the same file under the stable download name
 
 Updating from 4.1.6 or any earlier 4.1.x: the APK is signed with the same AOSP testkey, so it installs over the existing app and keeps your configuration and dictionaries.
 
@@ -216,7 +216,7 @@ Updating from 4.1.6 or any earlier 4.1.x: the APK is signed with the same AOSP t
 ## 10. Version and build
 
 - Package: `com.conlang.ime`
-- Current release: 4.1.8 (versionCode 51)
+- Current release: 4.1.9 (versionCode 52)
 - minSdk 24 / targetSdk 34
 - Signature: AOSP testkey (public test key), APK Signature Scheme v2 + v3
 - Built from the published 4.1.6 APK with apktool (smali patches), zipaligned and re-signed with the original testkey
@@ -227,7 +227,7 @@ Updating from 4.1.6 or any earlier 4.1.x: the APK is signed with the same AOSP t
 
 ## 11. Full documentation
 
-This page is the localized overview. The complete documentation — architecture, lifecycle, keyboard model, code-input rules, Trime export, storage, compatibility, the full changelog from 1.0 to 4.1.8 (§16) and implementation notes for developers (§17) — is maintained in the Simplified Chinese README:
+This page is the localized overview. The complete documentation — architecture, lifecycle, keyboard model, code-input rules, Trime export, storage, compatibility, the full changelog from 1.0 to 4.1.9 (§16) and implementation notes for developers (§17) — is maintained in the Simplified Chinese README:
 
 - [完整中文 README（含更新记录与实现细节）](README.md)
 - [Changelog / 更新记录](README.md#sec-16)
