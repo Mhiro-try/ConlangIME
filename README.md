@@ -1,5 +1,7 @@
 # 造语输入法
 
+**简体中文** | [正體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [廣東話](README.yue.md)
+
 > Android 独立造语输入法 · 三套内置键盘 + 无限扩展语言 · 全本地词库 · 离线可用
 
 当前版本：**4.1.7（versionCode 50）**
