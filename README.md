@@ -2,7 +2,7 @@
 
 > Android 独立造语输入法 · 三套内置键盘 + 无限扩展语言 · 全本地词库 · 离线可用
 
-当前版本：**4.1.8（versionCode 51）**
+当前版本：**4.1.9（versionCode 52）**
 
 ## 目录
 
@@ -30,7 +30,7 @@
 
 ## 0. 快速开始（安装与启用）
 
-1. **安装**：下载发布包 `zaoyu-v4.1.8.tar.gz`，解压后安装 `造语输入法-4.1.8.apk`（需要 Android 7.0 及以上；首次安装要允许「安装未知来源应用」）。
+1. **安装**：下载发布包 `zaoyu-v4.1.9.tar.gz`，解压后安装 `造语输入法-4.1.9.apk`（需要 Android 7.0 及以上；首次安装要允许「安装未知来源应用」）。
 2. **启用**：系统设置 → 语言和输入法 → 造语输入法 → 打开「启用」。
 3. **设为默认**：系统设置 → 语言和输入法 → 默认键盘 → 选择「造语输入法」；也可以在任意输入框点键盘上的「语言」键，长按「语言」键则打开系统输入法选择器来切换。
 4. **打开设置页**：系统设置 → 语言和输入法 → 造语输入法 → 设置，或直接点桌面上的应用图标；4.0 起也可以在没有预输入时点候选栏最右侧的圆形设置键直接进入。设置页底部是悬浮导航岛，分「语言」「数字」「其他」「重置」四屏（见 5.4）。
@@ -60,10 +60,10 @@
 |---|---|
 | 应用名 | 造语输入法 |
 | 包名 | `com.conlang.ime` |
-| 版本 | 4.1.3（versionCode 46） |
+| 版本 | 4.1.9（versionCode 52） |
 | 系统要求 | Android 7.0+（minSdk 24，targetSdk 34） |
 | 架构 | 纯 Java，无 native 库，不区分 arm / x86 |
-| 安装包 | 约 5.12 MiB（5,363,585 字节），其中约 96% 是中文词库 |
+| 安装包 | 约 5.15 MiB（5,404,348 字节），其中约 96% 是中文词库 |
 | 内置词库 | `assets/dict.txt`，约 11 MiB（11,376,073 字节），525,103 行 |
 | 权限 | 读写外部存储、`MANAGE_EXTERNAL_STORAGE`（仅外部目录模式使用）、`INTERNET`（仅版本更新测速 / 下载）、`REQUEST_INSTALL_PACKAGES`（安装下载的更新包） |
 | 数据目录 | 应用私有目录，或外部 `ConlangKey` 目录 |
@@ -641,17 +641,17 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 - 主要代码：`com.conlang.ime`
 - 最低 SDK：24
 - 目标 SDK：34
-- 当前发布包：4.1.8（versionCode 51）
+- 当前发布包：4.1.9（versionCode 52）
 - 签名：AOSP testkey（公开测试密钥），APK Signature Scheme v1 + v2 + v3
 
 ### 15.2 发布包的命名与内容
 
-每个版本把 APK 与本 README 一起打成 tar.gz。当前版本的实际文件名是 `zaoyu-v4.1.8.tar.gz`，解压后是平铺的两个文件：
+每个版本把 APK 与本 README 一起打成 tar.gz。当前版本的实际文件名是 `zaoyu-v4.1.9.tar.gz`，解压后是平铺的两个文件：
 
 ```text
-zaoyu-v4.1.8.tar.gz
+zaoyu-v4.1.9.tar.gz
 ├── README.md
-└── 造语输入法-4.1.8.apk
+└── 造语输入法-4.1.9.apk
 ```
 
 3.7 起改用 `zaoyu-v<版本号>.tar.gz` 的平铺结构；更早的版本（≤3.6）用的是中文目录名，例如 `conlang_ime_3.6.tar.gz` 内含 `造语输入法V3.6/README.md` 与 `造语输入法-3.6.apk`。
@@ -672,6 +672,12 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 ## 16. 更新记录
 
 本节自 1.0 起逐版记录（4.1.2 起补入 3.2 之前的版本记录，按时间倒序排列）；各版本的功能演进与踩坑复盘见 [17. 实现细节](#sec-17)。
+
+### 4.1.9（versionCode 52）
+
+- 修复了部分界面语言下仍有整段说明没翻译的问题：例如在「重置」页里，选中某个键盘后那段「把「……」恢复为默认」的说明此前一直显示中文。现在重置页说明、两次确认弹窗、清空配置提示，以及「打词模式」说明、输入方案介绍、快捷写入编码 / 造语词的示例提示都会跟随所选语言完整显示。
+- 修复了「查看导出位置」等按钮在并排三列时文字显示不全、按钮下边框被裁掉的问题：按钮现在可以随文字换行自动加高，译文再长也能完整显示，不再只露出半截。
+- 升级不影响旧配置：原有键盘、词库、编码表与主题设置全部保留。
 
 ### 4.1.8（versionCode 51）
 
@@ -1280,6 +1286,13 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 - **语言切换按钮**：`Tr.button()` 里的自绘视图原本把「文」「A」和斜线颜色写死成灰色，与浅 / 深主题都不搭；现改为取 `Theme.textPrimary`（文）与 `Theme.accentText`（A）着色，去掉斜线，按圆心重新排布字号与基线（字号 0.36 × 短边），圆形底色仍取 `Theme.toggleBg / toggleStroke`。
 - **语言弹窗高度**：`Tr.showLangDialog()` 的内容外包一层 `ScrollView`，窗口高度显式设为自适应（wrap_content），长语言名换行后不再被窗口裁掉，内容超出屏幕时可滚动。
 - **应用图标**：`res/values/colors.xml` 的 `ic_launcher_background` 由绿色改为图标主体的蓝色 `#007aff`，并去掉前景里多余的圆角蓝底，避免自适应裁切后上下露出绿边；`ic_launcher_foreground.xml` 的 A 改成带衬线的「汇文明朝体」风格轮廓（粗细对比 + 底部衬线 + 三角形字腔），黄色圆点保留。
+
+### 17.25 4.1.9：长句翻译与按钮截断
+
+- **长句翻译丢失**：`Tr.t()` 先整串查表，失败后走 `Tr.phrase()` 按最长片段切分翻译；`phrase` 的单次匹配窗口原为 20 个字符，且只处理不超过 80 字符的输入。重置页说明由「把「」 + 语言名 + 「」恢复为默认：……」拼接而成，整句不在词表中，第二段 38 字符的后缀无法在 20 字符窗口内命中，遇到汉字即返回 null，整句回落为中文。现将 `Tr.smali` 中 `phrase` 的窗口常量由 `0x14`（20）放宽到 `0x3c`（60），并订正 en / ja / ko 中「把「」「将把「」「」的键盘布局恢复为默认」等片段译文，使拼接后的句子自然。
+- **漏翻词条**：`assets/i18n/*.tsv` 五个语言文件各补 4 条缺失条目（清空全部配置提示、打词模式长说明、输入方案帮助、设置页打开失败提示），并同步更新重置说明相关片段；按 smali 全量字符串重新核对，英文界面下不再出现未翻译的中文段落（示例字符与历史版本记录除外）。
+- **按钮文字被裁**：`ExportCenter.makeButton`、`SettingsPages.addButton`、`SettingsActivity.addButton` / `addButtonSmall`、`UpdateCenter.makeButton` 此前未限制最大行数，三列等宽时「View export location」等长译文换行后按钮边框被父容器裁掉；统一补 `setSingleLine(false)` 与 `setMaxLines(4)`，并在 `SettingsPages.buttonRow`、`ExportCenter.buttonRow`、`SettingsActivity.buttonRow` 对行容器调用 `setClipChildren(false)` / `setClipToPadding(false)`，让圆角描边完整绘制。
+- **版本号与签名**：`apktool.yml` 的 `versionName` 4.1.8 → 4.1.9、`versionCode` 51 → 52；APK 仍以 AOSP testkey 签名（v2 + v3），证书指纹不变，可直接覆盖安装。
 
 <a id="sec-18"></a>
 
