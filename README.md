@@ -641,7 +641,7 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 - 主要代码：`com.conlang.ime`
 - 最低 SDK：24
 - 目标 SDK：34
-- 当前发布包：4.1.3（versionCode 46）
+- 当前发布包：4.1.8（versionCode 51）
 - 签名：AOSP testkey（公开测试密钥），APK Signature Scheme v1 + v2 + v3
 
 ### 15.2 发布包的命名与内容
@@ -675,12 +675,17 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 
 ### 4.1.8（versionCode 51）
 
-- 修复编码表导入重码只留最后一个的问题：编码表此前以编码（小写）为唯一键存放，导入或读取时同一编码的后续行会覆盖前面的行，导入 `㇄㇃ や` 与 `㇄㇃ ゃ` 后只剩 `㇄㇃ ゃ`，保存回文件也只剩一行。现改为以「编码 + 上屏符号」为键，同一编码可以对应多个上屏符号（重码共存）：导入、保存、读取、「查看已有编码」列表与候选栏都会保留全部重码；删除条目也改为按单条删除，不再连带删掉同一编码下的其他符号。
+本版为同版本补充，版本号仍为 4.1.8（versionCode 51）。
+
+- 修复编码表重码只识别到一个的问题：同一个编码导入多行时（例如 `㇄㇃ や` 与 `㇄㇃ ゃ`），后一份会把前一份覆盖掉，保存回文件也只剩最后一份。现在同一个编码可以对应多个上屏符号，导入、保存、重新打开、「查看已有编码」和候选栏都会保留全部重码；删除条目也只删选中的那一条，不再连带删掉同一编码下的其他符号。
+- 右上角的应用语言切换按钮重新绘制：去掉了灰扑扑的斜杠圆圈，改成跟随当前主题配色的「文 / A」图标，浅色、深色模式都清楚好看。
+- 语言选择弹窗高度改为自适应并支持滚动：选「廣東話 (Cantonese)–香港」这类带英文标注的长名称时，文字可以完整换行显示，不再被截断。
+- 美化了应用图标：去掉了图标上方和下方那两抹莫名其妙的绿色，中间变瘦的 A 换成了汇文明朝体风格的衬线 A，顺便打死了一只智谱。
 
 ### 4.1.7（versionCode 50）
 
-- 修复「Shift 之后的字符使用 Shift 打不出来」：开启打词模式（4.1 起升级后默认开启）时，英文字母与造语字符都会先进入组码（composing）并一律以小写写入，大写此前只作用在词典候选上；词典没有命中候选时提交的是原始组码（小写），输入框里带下划线的组码也一直显示小写。现改为无候选提交时同样按 `wordCaseMode` 套用词首大写 / 全大写，输入框内的组码预览也按同一规则显示；同时修复锁定 Shift（双击）在长按变体条与上滑气泡两条路径被写死成单次 Shift 的问题。
-- 修复「点击设置键不能跳转」：候选栏设置键原先只有一次 `startActivity` 且整段 `catch (Throwable)` 静默吞掉异常，被系统的后台弹出界面限制或 ROM 拦截时点击毫无反应。现改为显式 `setClass` 并带 `NEW_TASK | CLEAR_TASK | SINGLE_TOP` 启动，失败时退回桌面入口 `getLaunchIntentForPackage`，仍失败则用 Toast 显示「无法打开设置页: 原因」；若系统限制后台弹出界面，可在应用权限里放行后重试。
+- 修复「Shift 之后的字符用 Shift 打不出来」：开启打词模式后，英文字母和造语字符会先进入组码再上屏，但此前只有词典候选会应用大写，词库里没有的字母或词仍旧按小写上屏，输入框里带下划线的组码也一直显示小写。现在没有候选时同样按词首大写或全大写上屏，组码预览也同步显示大写；同时修好了双击锁定 Shift 后，从长按变体条和上滑气泡输入时只按单次 Shift 处理的问题。
+- 修复「点击设置键不能跳转」：候选栏上的设置键此前一旦被系统或手机厂商限制后台弹出界面，就会安安静静地失败，看起来像点了没反应。现在会依次尝试直接打开设置页和从桌面入口打开，仍然失败时会弹出提示说明原因，按提示在应用权限里放行即可正常打开。
 
 ### 4.1.6（versionCode 49）
 
@@ -1269,6 +1274,12 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 - **根因**：`CodeDictEngine.entries` 是 `LinkedHashMap<String, Entry>`，`addLines()` 与 `reload()` 都用 `code.toLowerCase(Locale.ROOT)` 做 key 执行 `put`，同一编码的第二行直接覆盖第一行；`save()` 再把 Map 的值写回 `codes_<id>.txt`，于是导入 `㇄㇃ や` / `㇄㇃ ゃ` 后只剩后者，文件里也只剩一行。`removeCode(String)` 按编码删除，也会一次删掉该编码下的全部内容。
 - **改法**：新增 `keyOfCode(String) = code.toLowerCase() + "\u0001"` 与 `keyOf(Entry) = keyOfCode(code) + symbol`，`addLines()`、`reload()` 改用 `keyOf(entry)` 作为 Map 键；`queryPrefix()` 的排序比较器把「完全匹配」判定从 `key.equals(q)` 改为 `key.startsWith(keyOfCode(q))`；`removeCode(String)` 保留，另新增 `removeEntry(Entry)` 按单条删除，`EntryLists$2` 的删除回调改调 `removeEntry(entry)`。`㇄㇃` 下两枚符号各占一个键，前缀查询会把两条都返回，`CodeWords.fill` 按符号去重后一并进入候选栏。
 - **版本号与签名**：`apktool.yml` 的 `versionName` 4.1.7 → 4.1.8、`versionCode` 50 → 51；APK 仍用 AOSP testkey，v2 + v3，证书指纹不变，可直接覆盖安装。
+
+### 17.24 4.1.8 补充：界面细节与图标
+
+- **语言切换按钮**：`Tr.button()` 里的自绘视图原本把「文」「A」和斜线颜色写死成灰色，与浅 / 深主题都不搭；现改为取 `Theme.textPrimary`（文）与 `Theme.accentText`（A）着色，去掉斜线，按圆心重新排布字号与基线（字号 0.36 × 短边），圆形底色仍取 `Theme.toggleBg / toggleStroke`。
+- **语言弹窗高度**：`Tr.showLangDialog()` 的内容外包一层 `ScrollView`，窗口高度显式设为自适应（wrap_content），长语言名换行后不再被窗口裁掉，内容超出屏幕时可滚动。
+- **应用图标**：`res/values/colors.xml` 的 `ic_launcher_background` 由绿色改为图标主体的蓝色 `#007aff`，并去掉前景里多余的圆角蓝底，避免自适应裁切后上下露出绿边；`ic_launcher_foreground.xml` 的 A 改成带衬线的「汇文明朝体」风格轮廓（粗细对比 + 底部衬线 + 三角形字腔），黄色圆点保留。
 
 <a id="sec-18"></a>
 
