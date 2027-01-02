@@ -2,7 +2,7 @@
 
 > Android 独立造语输入法 · 三套内置键盘 + 无限扩展语言 · 全本地词库 · 离线可用
 
-当前版本：**4.2.3（versionCode 56）**
+当前版本：**4.2.4（versionCode 57）**
 
 ## 目录
 
@@ -30,7 +30,7 @@
 
 ## 0. 快速开始（安装与启用）
 
-1. **安装**：下载发布包 `zaoyu-v4.2.3.tar.gz`，解压后安装 `造语输入法-4.2.3.apk`（需要 Android 7.0 及以上；首次安装要允许「安装未知来源应用」）。
+1. **安装**：下载发布包 `zaoyu-v4.2.4.tar.gz`，解压后安装 `造语输入法-4.2.4.apk`（需要 Android 7.0 及以上；首次安装要允许「安装未知来源应用」）。
 2. **启用**：系统设置 → 语言和输入法 → 造语输入法 → 打开「启用」。
 3. **设为默认**：系统设置 → 语言和输入法 → 默认键盘 → 选择「造语输入法」；也可以在任意输入框点键盘上的「语言」键，长按「语言」键则打开系统输入法选择器来切换。
 4. **打开设置页**：系统设置 → 语言和输入法 → 造语输入法 → 设置，或直接点桌面上的应用图标；4.0 起也可以在没有预输入时点候选栏最右侧的圆形设置键直接进入。设置页底部是悬浮导航岛，分「语言」「死键」「数字」「其他」「重置」五屏（见 5.4、5.5）。
@@ -60,7 +60,7 @@
 |---|---|
 | 应用名 | 造语输入法 |
 | 包名 | `com.conlang.ime` |
-| 版本 | 4.2.3（versionCode 56） |
+| 版本 | 4.2.4（versionCode 57） |
 | 系统要求 | Android 7.0+（minSdk 24，targetSdk 34） |
 | 架构 | 纯 Java，无 native 库，不区分 arm / x86 |
 | 安装包 | 约 5.18 MiB（5,429,006 字节），其中约 96% 是中文词库 |
@@ -386,7 +386,7 @@ hm    们
 | 长按字符键（已配置字母变体）后上滑到气泡 | 气泡高亮，松手输出 Shift 后字符（2.9 起恢复） |
 | 长按字符键（未配置变体） | 在按键上方预览 Shift 后字符 |
 | 长按后上滑 | 输出 Shift 后字符 |
-| 长按空格 400 ms 后滑动 | 进入光标模式：左右滑动按字符移动光标，上下滑动按行移动光标（每滑过约 1/12 键盘宽或 1/6 行高移动一格，阈值 12 dp；纯横移在输入框内换位实现，上下移行会先结束当前预输入） |
+| 长按空格 400 ms 后滑动 | 进入光标模式：左右滑动按字符移动光标，上下滑动按行移动光标（每滑过约 1/12 键盘宽或 1/6 行高移动一格，阈值 12 dp；一律向输入框发送方向键事件，不改写文本） |
 | 长按删除键 | 连续删除 |
 | 删除键上滑 | 清空当前输入框（先确认） |
 | 单击语言键 | 造语 / 中文 / 英文循环 |
@@ -660,17 +660,17 @@ kind,lang,name,row,col,normal,shifted,key_type,func,weight,value,variants_shifte
 - 主要代码：`com.conlang.ime`
 - 最低 SDK：24
 - 目标 SDK：34
-- 当前发布包：4.2.3（versionCode 56）
+- 当前发布包：4.2.4（versionCode 57）
 - 签名：AOSP testkey（公开测试密钥），APK Signature Scheme v1 + v2 + v3
 
 ### 15.2 发布包的命名与内容
 
-每个版本把 APK 与本 README 一起打成 tar.gz。当前版本的实际文件名是 `zaoyu-v4.2.3.tar.gz`，解压后是平铺的两个文件：
+每个版本把 APK 与本 README 一起打成 tar.gz。当前版本的实际文件名是 `zaoyu-v4.2.4.tar.gz`，解压后是平铺的两个文件：
 
 ```text
-zaoyu-v4.2.3.tar.gz
+zaoyu-v4.2.4.tar.gz
 ├── README.md
-└── 造语输入法-4.2.3.apk
+└── 造语输入法-4.2.4.apk
 ```
 
 3.7 起改用 `zaoyu-v<版本号>.tar.gz` 的平铺结构；更早的版本（≤3.6）用的是中文目录名，例如 `conlang_ime_3.6.tar.gz` 内含 `造语输入法V3.6/README.md` 与 `造语输入法-3.6.apk`。
@@ -691,6 +691,12 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 ## 16. 更新记录
 
 本节自 1.0 起逐版记录（4.1.2 起补入 3.2 之前的版本记录，按时间倒序排列）；各版本的功能演进与踩坑复盘见 [17. 实现细节](#sec-17)。
+
+### 4.2.4（versionCode 57）
+
+- 修复长按空格滑动移动光标时卡死、随后闪退：光标移动改为向输入框发送方向键事件，不再删除并重新插入字符；同时给光标步长加了非零判断，避免步长为 0 时累积位移的循环退不出去。
+- 修复候选栏设置键点击后打不开应用：改为先按桌面入口的启动方式打开，失败再退回直接启动设置页，全部失败时提示去系统权限里放行「后台弹出界面」。
+- 版本号 4.2.4（versionCode 57）。
 
 ### 4.2.3（versionCode 56）
 
@@ -1353,9 +1359,16 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 - **服务侧**：`ConlangImeService` 用 `pendingDeadMod` 保存已暂存前缀，`onCharKey` 里若存在前缀则先调 `lookup`：继续等待则只更新前缀后返回，完整命中则把输出字符当作本次按键字符继续原有流程（含 Shift 处理），不命中则先提交暂存文本再照常处理新字符；`BACKSPACE` 等功能键清空前缀。
 - **默认关闭与迁移**：`DeadKey.ensureDefaultOff` 一次性清掉早期版本写入的 `dead_on_*` 并把 `dead_off_v422` 置真；`migrateSchemesToCurrent` 在 `dead_lang_migrate_423` 为假时，若当前语言没有方案而其他语言有唯一一份，就把方案、当前下标与开关复制到当前语言。设置页 `DeadUI` 改为调用 `DeadKey.langId`（即 `ConfigStore.currentLanguageId()`）取语言，与运行时同源。
 - **语言记忆**：`ConfigStore.load` 在解析配置后读 `last_lang_id` 覆盖当前语言下标，`save` 时同步写回；`SettingsActivity` 中修改编辑语言后立刻调用保存并把该语言设为键盘当前语言，`onPause` 也同步一次。
-- **空格触控板**：`KeyboardView.handleDown` 在 `hitKey` 后判断命中键是否为空格，是则 `postDelayed(cursorPadRunnable, 400)`；`KvCursorRun` 实现 `Runnable`，到时调 `fireCursorPad()` 进入光标模式并记录步长（按键宽 / 高）。移动时 `handleCursorMove` 累积位移，横向每满一个步长调用 `onCursorMove(±1, 0)`、纵向每满一个步长调用 `onCursorMove(0, ±1)`，小于 12 dp 的抖动忽略；`CursorPad.move` 纯横移用取出相邻字符再 `deleteSurroundingText` + `commitText` 换位实现，纵向用 `getExtractedText` 计算行首行尾后 `setSelection`，调用都包了 try-catch。
+- **空格触控板**：`KeyboardView.handleDown` 在 `hitKey` 后判断命中键是否为空格，是则 `postDelayed(cursorPadRunnable, 400)`；`KvCursorRun` 实现 `Runnable`，到时调 `fireCursorPad()` 进入光标模式并记录步长（按键宽 / 高）。移动时 `handleCursorMove` 累积位移，横向每满一个步长调用 `onCursorMove(±1, 0)`、纵向每满一个步长调用 `onCursorMove(0, ±1)`，小于 12 dp 的抖动忽略；`CursorPad.move` 4.2.3 及以前纯横移用取出相邻字符再 `deleteSurroundingText` + `commitText` 换位实现、纵向用 `getExtractedText` 计算行首行尾后 `setSelection`（4.2.4 起整体改为方向键事件，见 17.27）。
 - **交互修复**：4.2.1 修掉取消待组合时把监听器传给 `onDeadKeyPending` 的参数错误、`handleCursorMove` 方向写反与空转；4.2.2 把 `KvCursorRun` 补上 `implements Runnable`、`fireCursorPad` 改 public 并用 `invoke-virtual` 调用、`handleDown` 去掉与 `move-result` 冲突的寄存器复用，改在 `hitKey` 之后单独判断空格；导入导出弹窗把输入框放进固定高度容器并设 `SOFT_INPUT_STATE_HIDDEN`。
 - **版本号与签名**：`apktool.yml` 的 `versionName` 4.1.9 → 4.2.3、`versionCode` 52 → 56；仍用 AOSP testkey 签名（v2 + v3），证书不变，可直接覆盖安装。
+
+### 17.27 4.2.4：光标移动与设置键
+
+- **光标卡死**：`handleCursorMove` 每满一个步长就调一次 `CursorPad.move`，而 4.2.3 的横移实现是 `deleteSurroundingText` + `commitText` 删掉相邻字符再重插，每移动一格都会改写输入框文本、触发宿主的文本监听与重排，手指稍快就连发几十次，界面随即卡住甚至闪退。4.2.4 把 `CursorPad.move` 整体改为 `InputConnection.sendKeyEvent` 发送 `KEYCODE_DPAD_LEFT/RIGHT/UP/DOWN` 的按下与抬起，由输入框自己移动光标，不再动文本；单次 `move` 的异常全部吞掉，不影响输入。
+- **步长保护**：`fireCursorPad` 此前直接用 `keyHits` 第一个键的 `rect` 宽高当步长，若该矩形尚未测量或宽高为 0，`handleCursorMove` 的 `accX -= stepX` 永远减不完，形成死循环把主线程卡死。现在只在宽高大于 0 时采用，否则保留 `键盘宽 / 12` 与 `键盘高 / 6` 的默认值；`handleCursorMove` 在累计位移前再判一次 `cursorStepX <= 0 || cursorStepY <= 0` 直接返回，双保险。
+- **设置键打不开**：`CandUI.openSettings` 原先第一层直接 `setClass(context, SettingsActivity)` + `NEW_TASK | CLEAR_TOP | SINGLE_TOP`，第二层用 `getLaunchIntentForPackage`，最后 Toast。4.2.4 把两层顺序对调：先取 `getPackageManager().getLaunchIntentForPackage(packageName)`（与桌面点图标完全相同的启动方式，部分 ROM 对这条路径不做后台启动拦截），为空或抛异常时再走 `setClass`；最后 Toast 文案补上指引——到系统设置 → 应用管理 → 造语输入法 → 权限，允许「后台弹出界面」后重试。
+- **版本号与签名**：`apktool.yml` 的 `versionName` 4.2.3 → 4.2.4、`versionCode` 56 → 57；仍用 AOSP testkey 签名（v2 + v3），证书不变，可直接覆盖安装。
 
 <a id="sec-18"></a>
 
