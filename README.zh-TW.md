@@ -4,7 +4,7 @@
 
 > Android 獨立造語輸入法 · 三套內建鍵盤 + 無限擴充語言 · 全本機詞庫 · 離線可用
 
-目前版本：**4.2.3（versionCode 56）**
+目前版本：**4.2.4（versionCode 57）**
 
 ## 目錄
 
@@ -25,7 +25,7 @@
 
 ## 0. 快速開始
 
-1. **安裝**：下載發佈包 `zaoyu-v4.2.3.tar.gz`，解壓後安裝 `造语输入法-4.2.3.apk`（需要 Android 7.0 以上；首次安裝要允許「安裝未知來源應用程式」）。
+1. **安裝**：下載發佈包 `zaoyu-v4.2.4.tar.gz`，解壓後安裝 `造语输入法-4.2.4.apk`（需要 Android 7.0 以上；首次安裝要允許「安裝未知來源應用程式」）。
 2. **啟用**：設定 → 語言與輸入 → 造語輸入法 → 開啟「啟用」。
 3. **設為預設**：設定 → 語言與輸入 → 預設鍵盤 → 選擇「造語輸入法」；也可以在任意輸入框點鍵盤上的「語言」鍵，長按「語言」鍵則開啟系統輸入法選擇器。
 4. **開啟設定頁**：設定 → 語言與輸入 → 造語輸入法 → 設定，或直接點桌面的應用程式圖示；4.0 起也可以在沒有預輸入時點候選列最右側的圓形設定鍵直接進入。設定頁底部是浮動導覽列，分「語言」「死鍵」「數字」「其他」「重設」五頁。
@@ -53,7 +53,7 @@
 |---|---|
 | 應用程式名稱 | 造语输入法（造語輸入法 / Conlang IME） |
 | 套件名稱 | `com.conlang.ime` |
-| 版本 | 4.2.3（versionCode 56） |
+| 版本 | 4.2.4（versionCode 57） |
 | 系統需求 | Android 7.0 以上（minSdk 24，targetSdk 34） |
 | 架構 | 純 Java，無原生函式庫，不區分 arm / x86 |
 | 安裝檔大小 | 約 5.18 MiB（5,429,006 位元組） |
@@ -216,9 +216,9 @@ hm    们
 - GitHub 儲存庫：<https://github.com/Mhiro-try/ConlangIME>
 - 發佈版本列表：<https://github.com/Mhiro-try/ConlangIME/releases>
 - 最新版本（應用程式內更新用）：<https://github.com/Mhiro-try/ConlangIME/releases/latest/download/zaoyu-ime-latest.apk>
-- 目前版本頁：<https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.2.3>
-- 發佈包：儲存庫根目錄的 `zaoyu-v4.2.3.tar.gz`（內含本 README 與 `造语输入法-4.2.3.apk`）
-- 版本化 APK：v4.2.3 發佈頁的 `zaoyu-ime-4.2.3.apk`；`zaoyu-ime-latest.apk` 是同一檔案的下載固定名稱
+- 目前版本頁：<https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.2.4>
+- 發佈包：儲存庫根目錄的 `zaoyu-v4.2.4.tar.gz`（內含本 README 與 `造语输入法-4.2.4.apk`）
+- 版本化 APK：v4.2.4 發佈頁的 `zaoyu-ime-4.2.4.apk`；`zaoyu-ime-latest.apk` 是同一檔案的下載固定名稱
 
 從任何舊版本更新：使用相同的 AOSP testkey 簽章，可直接覆蓋安裝，設定與詞庫都會保留。
 
@@ -227,7 +227,7 @@ hm    们
 ## 10. 版本與建置
 
 - 套件：`com.conlang.ime`
-- 目前版本：4.2.3（versionCode 56）
+- 目前版本：4.2.4（versionCode 57）
 - minSdk 24 / targetSdk 34
 - 簽章：AOSP testkey（公開測試金鑰），APK Signature Scheme v2 + v3
 - 以 apktool 解開已發佈的 APK 修改 smali，再經 zipalign 並用原 testkey 重新簽章建置
@@ -238,7 +238,7 @@ hm    们
 
 ## 11. 完整文件
 
-本頁是正體中文摘要版。完整內容——架構、生命週期、按鍵模型、編碼輸入規則、同文匯出、資料儲存、相容性、1.0 到 4.2.3 的完整更新記錄（§16）與開發者實作細節（§17）——維護在簡體中文 README：
+本頁是正體中文摘要版。完整內容——架構、生命週期、按鍵模型、編碼輸入規則、同文匯出、資料儲存、相容性、1.0 到 4.2.4 的完整更新記錄（§16）與開發者實作細節（§17）——維護在簡體中文 README：
 
 - [完整中文 README（含更新記錄與實作細節）](README.md)
 - [更新記錄（Changelog）](README.md#sec-16)
