@@ -4,7 +4,7 @@
 
 > Standalone Android IME for conlangs · three built-in keyboards + unlimited custom languages · fully local dictionaries · works offline
 
-Current version: **4.2.5 (versionCode 58)**
+Current version: **4.3.1 (versionCode 64)**
 
 ## Contents
 
@@ -20,12 +20,13 @@ Current version: **4.2.5 (versionCode 58)**
 9. [Download and links](#sec-9)
 10. [Version and build](#sec-10)
 11. [Full documentation](#sec-11)
+12. [Changelog](#sec-12)
 
 <a id="sec-0"></a>
 
 ## 0. Quick start
 
-1. **Install**: download the release package `zaoyu-v4.2.5.tar.gz`, unzip it and install `造语输入法-4.2.5.apk` (Android 7.0 or later is required; allow "install unknown apps" the first time).
+1. **Install**: download the release package `zaoyu-v4.3.1.tar.gz`, unzip it and install `造语输入法-4.3.1.apk` (Android 7.0 or later is required; allow "install unknown apps" the first time).
 2. **Enable**: Settings → Languages & input → Conlang IME → turn on **Enable**.
 3. **Set as default**: Settings → Languages & input → Default keyboard → **Conlang IME**. You can also tap the **Language** key on the keyboard in any text field; long-press it to open the system input method picker.
 4. **Open settings**: Settings → Languages & input → Conlang IME → Settings, or tap the app icon on the home screen. Since 4.0 you can also tap the round **settings button** at the far right of the candidate bar when there is no composing text. The bottom of the settings screen is a floating navigation island with five tabs: **Language / Dead keys / Numbers / Other / Reset**.
@@ -53,10 +54,10 @@ Conlang IME is an Android input method built for conlangs / constructed language
 |---|---|
 | App name | 造语输入法 (Conlang IME) |
 | Package | `com.conlang.ime` |
-| Version | 4.2.5 (versionCode 58) |
+| Version | 4.3.1 (versionCode 64) |
 | System requirements | Android 7.0+ (minSdk 24, targetSdk 34) |
 | Architecture | Pure Java, no native libraries, works on arm / x86 alike |
-| APK size | about 5.18 MiB (5,429,006 bytes) |
+| APK size | about 5.23 MiB (5,482,551 bytes) |
 | Built-in dictionary | `assets/dict.txt`, about 11 MiB, 525,103 lines |
 | Permissions | external storage read/write, `MANAGE_EXTERNAL_STORAGE` (external directory mode only), `INTERNET` (update check / download only), `REQUEST_INSTALL_PACKAGES` (installing downloaded updates) |
 | Data directory | app-private directory, or the external `ConlangKey` directory |
@@ -71,7 +72,7 @@ Conlang IME is an Android input method built for conlangs / constructed language
 - **Three built-in languages, unlimited custom ones**: Conlang, Chinese and English are built in; add any number of your own language keyboards, reorder them or delete them.
 - **Four starter templates**: Latin (QWERTY), Cyrillic (ЙЦУКЕН), Greek and Arabic — all with Shift case and common function keys. You can edit every key afterwards.
 - **Full key editing**: normal character, shifted character, key type, function, width, letter variants (normal / shifted pairs), key face (display-only glyph or emoji) and a per-key Shift+char.
-- **Dead keys (4.2)**: a character that begins a rule is held until the rest of the rule arrives, then the composed character is output (e.g. `´` + `a` → `á`, `´` + `ˇ` + `a` → `ǎ`). Rules are per-language schemes written as one `left=right` line each, with a default-off master switch, multiple schemes, JSON import / export and five interface languages.
+- **Dead keys (4.2, free right side since 4.3.0)**: a character that begins a rule is held until the rest of the rule arrives, then everything on the right of `=` is output — any number of characters, e.g. `s-=sh` and `ng=ŋg` (e.g. `´` + `a` → `á`, `´` + `ˇ` + `a` → `ǎ`). Rules are per-language schemes written as one `left=right` line each, with a default-off master switch, multiple schemes, JSON import / export and five interface languages.
 - **Word mode**: typed letters are shown as underlined composing text in the text field, candidates come from your dictionary as prefix matches, and tapping a candidate replaces the composing text with the word. Shift maps to Capitalized / ALL CAPS, including single letters and words that are not in the dictionary (fixed in 4.1.7).
 - **Code input mode**: for languages with an encoding system (e.g. hanzi-style codes or syllable codes). You type code letters and commit the mapped symbols, with the encoding table managed in settings.
 - **Chinese input**: full pinyin and Xiaohe double pinyin with a local dictionary; pinyin, code and character languages share the same composing / candidate pipeline.
@@ -83,6 +84,8 @@ Conlang IME is an Android input method built for conlangs / constructed language
 - **Built-in updater**: checks GitHub Releases, lists 6 download lines with latency tests, verifies the package name and version before handing the APK to the system installer.
 - **Confirmation before deleting (4.2.5)**: every delete action now asks first, so a stray tap cannot wreck your layout. "Delete this key", "Delete this row" (in the key editor) and "Delete bottom row" (on the language screen) open a confirmation dialog that spells out what will go: which row and column, what glyph that key used to show, or that the whole bottom row disappears. Tap "Cancel" to back out, "Delete" to go ahead. The existing safety rules still apply — at least one key per row and at least one row per keyboard.
 - **Offline illustrated guide (4.2.5)**: the "Other" tab now has a "Guide" section directly above "Word frequency statistics". Tap "View guide (HTML)" to open a full-screen page with a floating back arrow at the top-left and a floating refresh arrow at the top-right. It recreates the light-mode keyboard, candidate bar and settings buttons exactly as they look in the app, then explains what every single key and button does — including the key editor that pops up when you tap a key — across 11 sections and 72 entries.
+- **Keyboard guard and diagnostics (4.2.6–4.2.9)**: keyboard creation, showing, drawing and touch are guarded — if anything fails the IME switches to a compact emergency keyboard instead of quitting. "Keyboard diagnostics" reports IME status, recent startup and crash records with copy / clear / switch buttons, and now lives in **Reset → Developer debug** behind an off-by-default switch.
+- **History versions can be downloaded (4.3.1)**: in **Version history**, every version's detail dialog has **Download this version** next to **Back to list**. If GitHub has a package for that version it opens the same line picker, speed test, download and install flow as the updater; if not, a bottom toast says so. Release notes now follow your interface language.
 - **Local-first and transparent**: everything is stored on device; the only network use is the updater.
 
 <a id="sec-4"></a>
@@ -105,7 +108,7 @@ Shift has three states: tap once for one-shot Shift, double-tap to lock Shift, t
 
 Set them up in **Settings → Dead keys** (the second tab, between Language and Numbers). Rules apply to the keyboard's current language only, and the switch is off by default — turn on **Enable dead keys** yourself.
 
-- One rule per line, `left=right`: the left side is two or more characters, the right side is one character to output (e.g. `´a=á`, `ˇc=č`, `´ˇa=ǎ`). `+`, spaces and tabs are ignored; lines starting with `#` or `//` are comments.
+- One rule per line, `left=right`: the left side is two or more characters, the right side is the full text to output — any number of characters since 4.3.0 (e.g. `´a=á`, `ˇc=č`, `´ˇa=ǎ`, `s-=sh`). Leading and trailing spaces on the right are trimmed, inner spaces are kept. `+`, spaces and tabs are ignored; lines starting with `#` or `//` are comments.
 - A language can hold several schemes: set one as current, edit its name and rules, delete it, or import / export schemes as JSON (clipboard paste included). Every rule in a scheme card is shown as a chip — tap it to edit or delete just that rule.
 - While typing, a character that begins some rule is held and highlighted. If the next characters complete a rule, the character on the right is output; if nothing matches, the held characters are committed as typed. Backspace and function keys cancel a pending sequence.
 - The first time you open the tab in a language that has no scheme yet, a built-in sample scheme "示范" (one rule `a- → ā`) is added quietly once. Existing schemes are never overwritten, and the switch stays off by default.
@@ -188,7 +191,7 @@ The settings screen is organized into five pages on a floating navigation island
 - **Dead keys**: master switch, scheme cards, rule chips, JSON import / export (off by default, applies to the current language).
 - **Numbers**: number and symbol page, symbol library ordering, quick symbols.
 - **Other**: font, display and gloss options, accent colour, CSV export/import, Trime export, update version, version information, GitHub button, data storage.
-- **Reset**: reset keyboards or clear all configuration (with double confirmation).
+- **Reset**: reset keyboards or clear all configuration (with double confirmation); a "Developer debug" switch and an "Open debug panel" button sit at the very end since 4.2.9.
 
 Also available:
 
@@ -219,9 +222,9 @@ Also available:
 - GitHub repository: <https://github.com/Mhiro-try/ConlangIME>
 - Releases: <https://github.com/Mhiro-try/ConlangIME/releases>
 - Latest version (for the in-app updater): <https://github.com/Mhiro-try/ConlangIME/releases/latest/download/zaoyu-ime-latest.apk>
-- Current release page: <https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.2.5>
-- Release package: `zaoyu-v4.2.5.tar.gz` at the repository root (contains this README and `造语输入法-4.2.5.apk`)
-- Versioned APK: `zaoyu-ime-4.2.5.apk` in the v4.2.5 release; `zaoyu-ime-latest.apk` is the same file under the stable download name
+- Current release page: <https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.3.1>
+- Release package: `zaoyu-v4.3.1.tar.gz` at the repository root (contains this README and `造语输入法-4.3.1.apk`)
+- Versioned APK: `zaoyu-ime-4.3.1.apk` in the v4.3.1 release; `zaoyu-ime-latest.apk` is the same file under the stable download name
 
 Updating from any earlier version: the APK is signed with the same AOSP testkey, so it installs over the existing app and keeps your configuration and dictionaries.
 
@@ -230,7 +233,7 @@ Updating from any earlier version: the APK is signed with the same AOSP testkey,
 ## 10. Version and build
 
 - Package: `com.conlang.ime`
-- Current release: 4.2.5 (versionCode 58)
+- Current release: 4.3.1 (versionCode 64)
 - minSdk 24 / targetSdk 34
 - Signature: AOSP testkey (public test key), APK Signature Scheme v2 + v3
 - Built with apktool from the published APK (smali patches), zipaligned and re-signed with the original testkey
@@ -241,10 +244,57 @@ Updating from any earlier version: the APK is signed with the same AOSP testkey,
 
 ## 11. Full documentation
 
-This page is the localized overview. The complete documentation — architecture, lifecycle, keyboard model, code-input rules, Trime export, storage, compatibility, the full changelog from 1.0 to 4.2.5 (§16) and implementation notes for developers (§17) — is maintained in the Simplified Chinese README:
+This page is the localized overview. The complete documentation — architecture, lifecycle, keyboard model, code-input rules, Trime export, storage, compatibility, the full changelog from 1.0 to 4.3.1 (§16) and implementation notes for developers (§17) — is maintained in the Simplified Chinese README:
+
+Recent versions are also summarized in [12. Changelog](#sec-12) below.
 
 - [完整中文 README（含更新记录与实现细节）](README.md)
 - [Changelog / 更新记录](README.md#sec-16)
 - [Implementation notes / 实现细节](README.md#sec-17)
 
 If a detail here differs from the Chinese README, the Chinese README and the in-app behaviour take precedence.
+
+<a id="sec-12"></a>
+
+## 12. Changelog
+
+> Concise English notes for recent versions. The full history from 1.0 is in the [Simplified Chinese README](README.md#sec-16).
+
+### 4.3.1 (versionCode 64)
+
+- Version history: every version's detail dialog now has a "Download this version" button to the left of "Back to list". It first checks GitHub — if that version has a package, the same screen as "Update version" opens (pick a line, test speed, download, verify, install); if not, a black toast at the bottom of the screen says this version has no package yet. The button and the toast are translated into all six interface languages.
+- Release notes follow your interface language: the points shown by "Update version", the notes in "Version information" and the changelog in "Version history" are read from the document for the current language. The English, Japanese, Korean, Traditional Chinese and Cantonese documents now cover every change since 4.2.6.
+- The built-in version list now reaches 4.3.1: offline (or when GitHub cannot be reached) "Version history" still shows everything since 4.2.6, and "Version information" shows this version's notes instead of an old version's.
+- Version 4.3.1 (versionCode 64).
+
+### 4.3.0 (versionCode 63)
+
+- Dead key rules no longer limit the right side to one character: as soon as the left side is complete, everything on the right is output (for example `s-=sh`, `ng=ŋg`). Leading and trailing spaces on the right are trimmed while inner spaces are kept; `+`, spaces and tabs on the left are still ignored.
+- The dead key page text, editor subtitle, format hint and sample scheme (new `s-=sh`) were updated, together with all five language packs and the built-in guide.
+- Version 4.3.0 (versionCode 63).
+
+### 4.2.9 (versionCode 62)
+
+- Keyboard diagnostics became a proper feature: a "Developer debug" section at the very end of the "Reset" tab with an "Enable developer debug" pill switch (off by default). Once it is on, an "Open debug panel" button appears below it and opens the diagnostics panel — IME status, recent startup and crash records, copy diagnostics, switch IME, clear records, system IME settings and a test field.
+- The diagnostics panel left the "Other" tab and stays hidden while the switch is off.
+- Version 4.2.9 (versionCode 62).
+
+### 4.2.8 (versionCode 61)
+
+- Fixed some nasty bugs, then beat up some whales.
+- Fixed the most likely cause of the keyboard not appearing: some tablets and devices paired with a physical keyboard are treated by the system as having a hardware keyboard and block third-party IME views. The keyboard is now allowed to show whenever the system has selected this IME.
+- Fixed the wrong status lines in "Keyboard diagnostics" (the system setting names were misread) and added three more startup clues: which app asked for input, whether the system really requested the keyboard, and whether the system ever blocked it.
+- Version 4.2.8 (versionCode 61).
+
+### 4.2.7 (versionCode 60)
+
+- "Keyboard diagnostics" is more accurate: fixed a display bug that reported "not enabled" for an enabled IME; added the raw system values, the app's user profile (main / dual / work), every IME the system sees, and how many times the system asked the keyboard to show.
+- Easier to use: a "Switch IME" button and a text field you can tap right there to test whether the keyboard appears.
+- Version 4.2.7 (versionCode 60).
+
+### 4.2.6 (versionCode 59)
+
+- Fixed some nasty bugs, then beat up some whales.
+- Fixed the keyboard not appearing after switching to this IME: keyboard creation, showing, drawing and touch are now guarded; if anything fails the IME no longer exits silently but switches to an emergency keyboard (Shift, backspace, space, enter, switch IME) and tells you why.
+- New "Keyboard diagnostics" in the "Other" tab: whether this IME is enabled, which keyboard is default, the last startup record and crash record, with one-tap copy, clear or jump to system IME settings.
+- Version 4.2.6 (versionCode 59).
