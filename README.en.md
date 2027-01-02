@@ -106,6 +106,7 @@ Set them up in **Settings → Dead keys** (the second tab, between Language and 
 - One rule per line, `left=right`: the left side is two or more characters, the right side is one character to output (e.g. `´a=á`, `ˇc=č`, `´ˇa=ǎ`). `+`, spaces and tabs are ignored; lines starting with `#` or `//` are comments.
 - A language can hold several schemes: set one as current, edit its name and rules, delete it, or import / export schemes as JSON (clipboard paste included). Every rule in a scheme card is shown as a chip — tap it to edit or delete just that rule.
 - While typing, a character that begins some rule is held and highlighted. If the next characters complete a rule, the character on the right is output; if nothing matches, the held characters are committed as typed. Backspace and function keys cancel a pending sequence.
+- The first time you open the tab in a language that has no scheme yet, a built-in sample scheme "示范" (one rule `a- → ā`) is added quietly once. Existing schemes are never overwritten, and the switch stays off by default.
 
 ### Chinese keyboard
 
