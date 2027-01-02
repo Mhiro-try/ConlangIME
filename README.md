@@ -245,6 +245,7 @@ CrashLogApp（Application，全局兜底 → zaoyu_trace.log）
 - **输入行为**：按下某个字符时，若它是当前方案中某条规则左端的开头，则先暂存（键盘上高亮对应按键与待组合提示），不立即上屏；下一个字符若与暂存前缀凑成某条规则左端，则输出右端字符（右端替换整段左端，不再输出暂存字符）；若仍是更长规则的前缀则继续暂存（支持多步组合，如 `´` + `ˇ` + `a` → `ǎ`）；若凑不成任何规则，则把暂存过的字符原样上屏，再照常处理这个新字符。退格等删除、功能键会取消暂存。
 - **导入导出**：单个方案导出为 `{"name":"…","rules":"…"}` 的 JSON；「导出全部」导出整个方案数组（`[{"name":…,"rules":…}, …]`）。导入支持方案数组、单个方案对象与剪贴板文本（自动去掉代码块围栏与 BOM），导入后自动设为当前方案；规则文本里的换行在 JSON 中以 `\n` 转义。
 - **存储**：存在 SharedPreferences `conlang_ime_prefs` 中，`dead_schemes_<语言id>` 为方案数组的 JSON 字符串，`dead_active_<语言id>` 为当前方案下标，`dead_on_<语言id>` 为开关；升级迁移标记为 `dead_off_v422`（清除早期自动打开的开关）与 `dead_lang_migrate_423`（把早期按编辑语言保存的唯一方案归并到当前语言）。
+- **内置示例**：首次打开死键页时，如果当前语言还没有方案、死键也没开，会自动写入一份示例方案「示范」，只有一条规则 `a- → ā`（`dead_builtin_v424` 标记只导入一次，之后删掉不会恢复；以后自己建了方案也不会被它覆盖）。
 - **多语言**：死键页的全部文案（标题、说明、按钮、弹窗、提示、计数模板）已补齐英文、日文、韩文、繁体中文与粵語五个语言包。
 
 <a id="sec-6"></a>
@@ -696,6 +697,8 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 
 - 修复长按空格滑动移动光标时卡死、随后闪退：光标移动改为向输入框发送方向键事件，不再删除并重新插入字符；同时给光标步长加了非零判断，避免步长为 0 时累积位移的循环退不出去。
 - 修复候选栏设置键点击后打不开应用：改为先按桌面入口的启动方式打开，失败再退回直接启动设置页，全部失败时提示去系统权限里放行「后台弹出界面」。
+- 死键页内置示例：首次打开且当前语言还没有任何方案时，静默导入一条名为「示范」的方案（规则 `a- → ā`）；已有方案或已开启死键时不导入也不覆盖，开关仍保持默认关闭。
+- 修复更新后键盘语言被切回英文：去掉离开设置页时把「正在编辑的语言」写回键盘当前语言的逻辑（页面改为跟随键盘实际语言），并修正配置回退默认时先把上次语言写回、再保存的顺序，避免被默认值覆盖。
 - 版本号 4.2.4（versionCode 57）。
 
 ### 4.2.3（versionCode 56）
@@ -1369,6 +1372,11 @@ GitHub Release（`Mhiro-try/ConlangIME`）上除了版本化的 `zaoyu-ime-<版�
 - **步长保护**：`fireCursorPad` 此前直接用 `keyHits` 第一个键的 `rect` 宽高当步长，若该矩形尚未测量或宽高为 0，`handleCursorMove` 的 `accX -= stepX` 永远减不完，形成死循环把主线程卡死。现在只在宽高大于 0 时采用，否则保留 `键盘宽 / 12` 与 `键盘高 / 6` 的默认值；`handleCursorMove` 在累计位移前再判一次 `cursorStepX <= 0 || cursorStepY <= 0` 直接返回，双保险。
 - **设置键打不开**：`CandUI.openSettings` 原先第一层直接 `setClass(context, SettingsActivity)` + `NEW_TASK | CLEAR_TOP | SINGLE_TOP`，第二层用 `getLaunchIntentForPackage`，最后 Toast。4.2.4 把两层顺序对调：先取 `getPackageManager().getLaunchIntentForPackage(packageName)`（与桌面点图标完全相同的启动方式，部分 ROM 对这条路径不做后台启动拦截），为空或抛异常时再走 `setClass`；最后 Toast 文案补上指引——到系统设置 → 应用管理 → 造语输入法 → 权限，允许「后台弹出界面」后重试。
 - **版本号与签名**：`apktool.yml` 的 `versionName` 4.2.3 → 4.2.4、`versionCode` 56 → 57；仍用 AOSP testkey 签名（v2 + v3），证书不变，可直接覆盖安装。
+
+### 17.28 4.2.4 同号补丁：内置示例与语言保持
+
+- **内置示例**：`DeadKey` 里放了一份 `BUILTIN_JSON`（`[{"name":"示范","rules":"a-=ā"}]`），`load()` 开头在迁移之后调 `ensureBuiltin`：`dead_builtin_v424` 只置一次，若当前语言 `dead_on_` 为真或 `dead_schemes_` 已有内容就跳过，否则把这份 JSON 原样写进方案存储并把当前方案下标设为 0。这样既不覆盖用户已有方案，也不改变「默认关闭」；删掉示例后也不会再被塞回来。
+- **语言被切回英文的两处根因**：一是 4.2.2 起 `SettingsActivity.onPause` 会把 `editingLang` 写回 `config.currentIndex` 并整份保存，离页（包括点更新后跳系统安装器）就把键盘语言改成了页面里看着的那个语言，系统重建页面时 `editingLang` 还可能停在默认值 0；现在 `onPause` 只调 `super`，`onResume` 在重新 `load()` 之后把 `editingLang` 同步为键盘真实的 `currentIndex`，页面只读不再反向覆盖。二是 `ConfigStore.load()` 在 JSON 解析失败回退 `createDefault()` 时先 `save()` 再读 `last_lang_id`，保存时已把 `last_lang_id` 改写成了默认语言；现在回退分支在保存前先按 `last_lang_id` 把 `currentIndex` 恢复好。
 
 <a id="sec-18"></a>
 
