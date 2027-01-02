@@ -4,7 +4,7 @@
 
 > Standalone Android IME for conlangs · three built-in keyboards + unlimited custom languages · fully local dictionaries · works offline
 
-Current version: **4.1.9 (versionCode 52)**
+Current version: **4.2.3 (versionCode 56)**
 
 ## Contents
 
@@ -25,10 +25,10 @@ Current version: **4.1.9 (versionCode 52)**
 
 ## 0. Quick start
 
-1. **Install**: download the release package `zaoyu-v4.1.9.tar.gz`, unzip it and install `造语输入法-4.1.9.apk` (Android 7.0 or later is required; allow "install unknown apps" the first time).
+1. **Install**: download the release package `zaoyu-v4.2.3.tar.gz`, unzip it and install `造语输入法-4.2.3.apk` (Android 7.0 or later is required; allow "install unknown apps" the first time).
 2. **Enable**: Settings → Languages & input → Conlang IME → turn on **Enable**.
 3. **Set as default**: Settings → Languages & input → Default keyboard → **Conlang IME**. You can also tap the **Language** key on the keyboard in any text field; long-press it to open the system input method picker.
-4. **Open settings**: Settings → Languages & input → Conlang IME → Settings, or tap the app icon on the home screen. Since 4.0 you can also tap the round **settings button** at the far right of the candidate bar when there is no composing text. The bottom of the settings screen is a floating navigation island with four tabs: **Language / Numbers / Other / Reset**.
+4. **Open settings**: Settings → Languages & input → Conlang IME → Settings, or tap the app icon on the home screen. Since 4.0 you can also tap the round **settings button** at the far right of the candidate bar when there is no composing text. The bottom of the settings screen is a floating navigation island with five tabs: **Language / Dead keys / Numbers / Other / Reset**.
 5. **First launch**: a fresh install first asks you to choose a keyboard template (Latin / Cyrillic / Greek / Arabic), then an input scheme (① character input ② code input). After these two steps the configuration is written locally and the keyboard is ready. Users upgrading from an older version do not see this screen; existing layouts and dictionaries are kept.
 
 > Conlang IME is offline by default. It only connects to GitHub Releases and its mirror endpoints when you run a speed test or download a line in **Other → Update version**. Dictionaries, fonts, configuration and word frequency never leave your device.
@@ -53,10 +53,10 @@ Conlang IME is an Android input method built for conlangs / constructed language
 |---|---|
 | App name | 造语输入法 (Conlang IME) |
 | Package | `com.conlang.ime` |
-| Version | 4.1.9 (versionCode 52) |
+| Version | 4.2.3 (versionCode 56) |
 | System requirements | Android 7.0+ (minSdk 24, targetSdk 34) |
 | Architecture | Pure Java, no native libraries, works on arm / x86 alike |
-| APK size | about 5.15 MiB (5,404,348 bytes) |
+| APK size | about 5.18 MiB (5,429,006 bytes) |
 | Built-in dictionary | `assets/dict.txt`, about 11 MiB, 525,103 lines |
 | Permissions | external storage read/write, `MANAGE_EXTERNAL_STORAGE` (external directory mode only), `INTERNET` (update check / download only), `REQUEST_INSTALL_PACKAGES` (installing downloaded updates) |
 | Data directory | app-private directory, or the external `ConlangKey` directory |
@@ -71,6 +71,7 @@ Conlang IME is an Android input method built for conlangs / constructed language
 - **Three built-in languages, unlimited custom ones**: Conlang, Chinese and English are built in; add any number of your own language keyboards, reorder them or delete them.
 - **Four starter templates**: Latin (QWERTY), Cyrillic (ЙЦУКЕН), Greek and Arabic — all with Shift case and common function keys. You can edit every key afterwards.
 - **Full key editing**: normal character, shifted character, key type, function, width, letter variants (normal / shifted pairs), key face (display-only glyph or emoji) and a per-key Shift+char.
+- **Dead keys (4.2)**: a character that begins a rule is held until the rest of the rule arrives, then the composed character is output (e.g. `´` + `a` → `á`, `´` + `ˇ` + `a` → `ǎ`). Rules are per-language schemes written as one `left=right` line each, with a default-off master switch, multiple schemes, JSON import / export and five interface languages.
 - **Word mode**: typed letters are shown as underlined composing text in the text field, candidates come from your dictionary as prefix matches, and tapping a candidate replaces the composing text with the word. Shift maps to Capitalized / ALL CAPS, including single letters and words that are not in the dictionary (fixed in 4.1.7).
 - **Code input mode**: for languages with an encoding system (e.g. hanzi-style codes or syllable codes). You type code letters and commit the mapped symbols, with the encoding table managed in settings.
 - **Chinese input**: full pinyin and Xiaohe double pinyin with a local dictionary; pinyin, code and character languages share the same composing / candidate pipeline.
@@ -97,6 +98,14 @@ Every character key can output any Unicode character, so the keyboard is not lim
 - If no shifted character is defined, it falls back to the normal character.
 
 Shift has three states: tap once for one-shot Shift, double-tap to lock Shift, tap again to turn it off.
+
+### Dead keys (4.2)
+
+Set them up in **Settings → Dead keys** (the second tab, between Language and Numbers). Rules apply to the keyboard's current language only, and the switch is off by default — turn on **Enable dead keys** yourself.
+
+- One rule per line, `left=right`: the left side is two or more characters, the right side is one character to output (e.g. `´a=á`, `ˇc=č`, `´ˇa=ǎ`). `+`, spaces and tabs are ignored; lines starting with `#` or `//` are comments.
+- A language can hold several schemes: set one as current, edit its name and rules, delete it, or import / export schemes as JSON (clipboard paste included). Every rule in a scheme card is shown as a chip — tap it to edit or delete just that rule.
+- While typing, a character that begins some rule is held and highlighted. If the next characters complete a rule, the character on the right is output; if nothing matches, the held characters are committed as typed. Backspace and function keys cancel a pending sequence.
 
 ### Chinese keyboard
 
@@ -164,14 +173,16 @@ Candidates show the output symbols with the gloss in small grey text above; word
 - **Candidate bar (4.0)**: candidates are drawn with 16 dp side padding, cells 46–128 dp wide, a gloss line in small grey text and a press highlight. When candidates overflow, a chevron on the right expands them into a 4-column panel with a vertical scroll, where you can also backspace, re-type or commit.
 - **Settings button**: when there is no composing text (the bar shows the language name), a round gear button sits at the far right; tapping it opens Settings. If launching fails (for example because the ROM blocks background pop-ups), 4.1.7 falls back to the launcher intent and finally shows a toast with the reason instead of failing silently.
 - **Gestures**: long-press for variants / Shift preview, slide up to type the shifted character, long-press Shift or double-tap Shift to lock, swipe left on the candidate strip to scroll candidates.
+- **Space cursor pad (4.2)**: hold space for 400 ms and slide — left/right moves the cursor by character, up/down by line (12 dp threshold; one step per ~1/12 keyboard width or ~1/6 height).
 
 <a id="sec-7"></a>
 
 ## 7. Settings and customization
 
-The settings screen is organized into four pages on a floating navigation island:
+The settings screen is organized into five pages on a floating navigation island:
 
 - **Language**: languages and keyboards, current language name, keyboard templates, key editing with a live preview, input scheme (character / code), code table, conlang dictionary, word mode.
+- **Dead keys**: master switch, scheme cards, rule chips, JSON import / export (off by default, applies to the current language).
 - **Numbers**: number and symbol page, symbol library ordering, quick symbols.
 - **Other**: font, display and gloss options, accent colour, CSV export/import, Trime export, update version, version information, GitHub button, data storage.
 - **Reset**: reset keyboards or clear all configuration (with double confirmation).
@@ -205,21 +216,21 @@ Also available:
 - GitHub repository: <https://github.com/Mhiro-try/ConlangIME>
 - Releases: <https://github.com/Mhiro-try/ConlangIME/releases>
 - Latest version (for the in-app updater): <https://github.com/Mhiro-try/ConlangIME/releases/latest/download/zaoyu-ime-latest.apk>
-- Current release page: <https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.1.9>
-- Release package: `zaoyu-v4.1.9.tar.gz` at the repository root (contains this README and `造语输入法-4.1.9.apk`)
-- Versioned APK: `zaoyu-ime-4.1.9.apk` in the v4.1.9 release; `zaoyu-ime-latest.apk` is the same file under the stable download name
+- Current release page: <https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.2.3>
+- Release package: `zaoyu-v4.2.3.tar.gz` at the repository root (contains this README and `造语输入法-4.2.3.apk`)
+- Versioned APK: `zaoyu-ime-4.2.3.apk` in the v4.2.3 release; `zaoyu-ime-latest.apk` is the same file under the stable download name
 
-Updating from 4.1.6 or any earlier 4.1.x: the APK is signed with the same AOSP testkey, so it installs over the existing app and keeps your configuration and dictionaries.
+Updating from any earlier version: the APK is signed with the same AOSP testkey, so it installs over the existing app and keeps your configuration and dictionaries.
 
 <a id="sec-10"></a>
 
 ## 10. Version and build
 
 - Package: `com.conlang.ime`
-- Current release: 4.1.9 (versionCode 52)
+- Current release: 4.2.3 (versionCode 56)
 - minSdk 24 / targetSdk 34
 - Signature: AOSP testkey (public test key), APK Signature Scheme v2 + v3
-- Built from the published 4.1.6 APK with apktool (smali patches), zipaligned and re-signed with the original testkey
+- Built with apktool from the published APK (smali patches), zipaligned and re-signed with the original testkey
 
 > The AOSP testkey is public. Anyone can re-sign an APK with the same package name; it is convenient for self-testing and distribution but offers no tamper protection. Replace it with your own key before publishing on an app store.
 
@@ -227,7 +238,7 @@ Updating from 4.1.6 or any earlier 4.1.x: the APK is signed with the same AOSP t
 
 ## 11. Full documentation
 
-This page is the localized overview. The complete documentation — architecture, lifecycle, keyboard model, code-input rules, Trime export, storage, compatibility, the full changelog from 1.0 to 4.1.9 (§16) and implementation notes for developers (§17) — is maintained in the Simplified Chinese README:
+This page is the localized overview. The complete documentation — architecture, lifecycle, keyboard model, code-input rules, Trime export, storage, compatibility, the full changelog from 1.0 to 4.2.3 (§16) and implementation notes for developers (§17) — is maintained in the Simplified Chinese README:
 
 - [完整中文 README（含更新记录与实现细节）](README.md)
 - [Changelog / 更新记录](README.md#sec-16)
