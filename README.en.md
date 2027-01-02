@@ -4,7 +4,7 @@
 
 > Standalone Android IME for conlangs · three built-in keyboards + unlimited custom languages · fully local dictionaries · works offline
 
-Current version: **4.2.3 (versionCode 56)**
+Current version: **4.2.4 (versionCode 57)**
 
 ## Contents
 
@@ -25,7 +25,7 @@ Current version: **4.2.3 (versionCode 56)**
 
 ## 0. Quick start
 
-1. **Install**: download the release package `zaoyu-v4.2.3.tar.gz`, unzip it and install `造语输入法-4.2.3.apk` (Android 7.0 or later is required; allow "install unknown apps" the first time).
+1. **Install**: download the release package `zaoyu-v4.2.4.tar.gz`, unzip it and install `造语输入法-4.2.4.apk` (Android 7.0 or later is required; allow "install unknown apps" the first time).
 2. **Enable**: Settings → Languages & input → Conlang IME → turn on **Enable**.
 3. **Set as default**: Settings → Languages & input → Default keyboard → **Conlang IME**. You can also tap the **Language** key on the keyboard in any text field; long-press it to open the system input method picker.
 4. **Open settings**: Settings → Languages & input → Conlang IME → Settings, or tap the app icon on the home screen. Since 4.0 you can also tap the round **settings button** at the far right of the candidate bar when there is no composing text. The bottom of the settings screen is a floating navigation island with five tabs: **Language / Dead keys / Numbers / Other / Reset**.
@@ -53,7 +53,7 @@ Conlang IME is an Android input method built for conlangs / constructed language
 |---|---|
 | App name | 造语输入法 (Conlang IME) |
 | Package | `com.conlang.ime` |
-| Version | 4.2.3 (versionCode 56) |
+| Version | 4.2.4 (versionCode 57) |
 | System requirements | Android 7.0+ (minSdk 24, targetSdk 34) |
 | Architecture | Pure Java, no native libraries, works on arm / x86 alike |
 | APK size | about 5.18 MiB (5,429,006 bytes) |
@@ -216,9 +216,9 @@ Also available:
 - GitHub repository: <https://github.com/Mhiro-try/ConlangIME>
 - Releases: <https://github.com/Mhiro-try/ConlangIME/releases>
 - Latest version (for the in-app updater): <https://github.com/Mhiro-try/ConlangIME/releases/latest/download/zaoyu-ime-latest.apk>
-- Current release page: <https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.2.3>
-- Release package: `zaoyu-v4.2.3.tar.gz` at the repository root (contains this README and `造语输入法-4.2.3.apk`)
-- Versioned APK: `zaoyu-ime-4.2.3.apk` in the v4.2.3 release; `zaoyu-ime-latest.apk` is the same file under the stable download name
+- Current release page: <https://github.com/Mhiro-try/ConlangIME/releases/tag/v4.2.4>
+- Release package: `zaoyu-v4.2.4.tar.gz` at the repository root (contains this README and `造语输入法-4.2.4.apk`)
+- Versioned APK: `zaoyu-ime-4.2.4.apk` in the v4.2.4 release; `zaoyu-ime-latest.apk` is the same file under the stable download name
 
 Updating from any earlier version: the APK is signed with the same AOSP testkey, so it installs over the existing app and keeps your configuration and dictionaries.
 
@@ -227,7 +227,7 @@ Updating from any earlier version: the APK is signed with the same AOSP testkey,
 ## 10. Version and build
 
 - Package: `com.conlang.ime`
-- Current release: 4.2.3 (versionCode 56)
+- Current release: 4.2.4 (versionCode 57)
 - minSdk 24 / targetSdk 34
 - Signature: AOSP testkey (public test key), APK Signature Scheme v2 + v3
 - Built with apktool from the published APK (smali patches), zipaligned and re-signed with the original testkey
@@ -238,7 +238,7 @@ Updating from any earlier version: the APK is signed with the same AOSP testkey,
 
 ## 11. Full documentation
 
-This page is the localized overview. The complete documentation — architecture, lifecycle, keyboard model, code-input rules, Trime export, storage, compatibility, the full changelog from 1.0 to 4.2.3 (§16) and implementation notes for developers (§17) — is maintained in the Simplified Chinese README:
+This page is the localized overview. The complete documentation — architecture, lifecycle, keyboard model, code-input rules, Trime export, storage, compatibility, the full changelog from 1.0 to 4.2.4 (§16) and implementation notes for developers (§17) — is maintained in the Simplified Chinese README:
 
 - [完整中文 README（含更新记录与实现细节）](README.md)
 - [Changelog / 更新记录](README.md#sec-16)
